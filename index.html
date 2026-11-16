@@ -49,7 +49,13 @@
           "url": "https://www.clickspeedlab.com/",
           "description": "Zero-Latency Gaming Peripheral Testing Suite",
           "applicationCategory": "UtilitiesApplication",
-          "operatingSystem": "Any"
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript. Requires HTML5.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
         },
         {
           "@type": "FAQPage",
@@ -625,6 +631,26 @@
             </section>
 
         </div>
+    <section class="info-section" style="margin: 2rem 0 3.5rem;">
+            <h2 style="font-family: var(--font-heading); font-size: 1.4rem; margin-bottom: 1rem; color: #fff;">Peripheral Benchmark Standards &amp; Testing Guide</h2>
+            <p style="color: var(--on-surface-variant); font-size: 0.9rem; line-height: 1.7; margin-bottom: 1.25rem;">
+                Click Speed Lab runs 100% locally in your browser using high-resolution <code>performance.now()</code> timestamps. Whether you are testing mouse switch debounce, keyboard N-Key Rollover (NKRO), or raw human reaction time, our zero-latency diagnostic suite gives you repeatable hardware telemetry with zero server lag.
+            </p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem;">
+                <article class="info-card">
+                    <h3 style="color: var(--primary); font-size: 1rem; margin-top: 0;">CPS &amp; Click Technique Benchmarks</h3>
+                    <p style="color: var(--on-surface-variant); font-size: 0.85rem; line-height: 1.6; margin-bottom: 0;">Casual tapping averages 6.0–7.5 CPS. Jitter clicking reaches 11–14 CPS, butterfly clicking hits 16–22+ CPS, and drag clicking can register 25–40+ CPS on low-debounce optical or mechanical switches.</p>
+                </article>
+                <article class="info-card">
+                    <h3 style="color: var(--aero-blue); font-size: 1rem; margin-top: 0;">Polling Rate &amp; Input Latency</h3>
+                    <p style="color: var(--on-surface-variant); font-size: 0.85rem; line-height: 1.6; margin-bottom: 0;">A 1000Hz gaming mouse reports position every 1.0ms, while 4000Hz and 8000Hz sensors cut reporting intervals down to 0.25ms and 0.125ms for smoother high-refresh-rate tracking.</p>
+                </article>
+                <article class="info-card">
+                    <h3 style="color: #00ffa3; font-size: 1rem; margin-top: 0;">Privacy &amp; Zero-Logging Architecture</h3>
+                    <p style="color: var(--on-surface-variant); font-size: 0.85rem; line-height: 1.6; margin-bottom: 0;">All keystrokes, clicks, and cursor coordinates stay strictly in local browser memory. Preferences are saved only in your browser's localStorage.</p>
+                </article>
+            </div>
+        </section>
     </main>
 
     <!-- Customization & Settings Modal -->
@@ -793,256 +819,7 @@
     </footer>
 
     <!-- Scripts -->
-    <script>
-        // Web Audio API Mechanical Click Synthesis
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        function playMechanicalClick() {
-            if (audioCtx.state === 'suspended') audioCtx.resume();
-            
-            const osc = audioCtx.createOscillator();
-            const gainNode = audioCtx.createGain();
-            const filter = audioCtx.createBiquadFilter();
-
-            osc.type = 'square';
-            osc.frequency.setValueAtTime(150, audioCtx.currentTime);
-            osc.frequency.exponentialRampToValueAtTime(40, audioCtx.currentTime + 0.03);
-
-            filter.type = 'bandpass';
-            filter.frequency.value = 1000;
-
-            gainNode.gain.setValueAtTime(0, audioCtx.currentTime);
-            gainNode.gain.linearRampToValueAtTime(0.5, audioCtx.currentTime + 0.005);
-            gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.03);
-
-            osc.connect(filter);
-            filter.connect(gainNode);
-            gainNode.connect(audioCtx.destination);
-
-            osc.start(audioCtx.currentTime);
-            osc.stop(audioCtx.currentTime + 0.04);
-        }
-
-
-        // Sync Calculator Logic
-        function updateCalc() {
-            const hz = parseFloat(document.getElementById('calc-polling').value);
-            const fps = parseFloat(document.getElementById('calc-refresh').value);
-            
-            const latency = 1000 / hz;
-            const reports = hz / fps;
-            
-            document.getElementById('calc-latency-out').textContent = latency.toFixed(2);
-            document.getElementById('calc-reports-out').textContent = reports.toFixed(2);
-        }
-        
-        // Initial calculation
-        updateCalc();
-
-        // Canvas Hero Ambient Engine (Static, Zero-CPU, Instant Paint)
-        const canvas = document.getElementById('hero-canvas');
-        if (canvas) {
-            const ctx = canvas.getContext('2d');
-            function drawHeroBg() {
-                const rect = canvas.parentElement ? canvas.parentElement.getBoundingClientRect() : { width: window.innerWidth, height: 350 };
-                canvas.width = rect.width;
-                canvas.height = rect.height;
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                const spacing = 48;
-                ctx.fillStyle = 'rgba(255, 95, 31, 0.18)';
-                for (let x = 16; x < canvas.width; x += spacing) {
-                    for (let y = 16; y < canvas.height; y += spacing) {
-                        ctx.beginPath();
-                        ctx.arc(x, y, 1.2, 0, Math.PI * 2);
-                        ctx.fill();
-                    }
-                }
-            }
-            window.addEventListener('resize', drawHeroBg, { passive: true });
-            drawHeroBg();
-        }
-
-    
-        
-
-
-    // Comprehensive Customization & Switch Audio Engine
-    (function() {
-        const customizerModal = document.getElementById('customizer-modal');
-        const themeBtn = document.getElementById('theme-toggle');
-        const customizerClose = document.getElementById('customizer-close');
-        const customizerApply = document.getElementById('customizer-apply-btn');
-
-        if(themeBtn && customizerModal) {
-            themeBtn.addEventListener('click', () => customizerModal.classList.add('show'));
-        }
-        if(customizerClose && customizerModal) {
-            customizerClose.addEventListener('click', () => customizerModal.classList.remove('show'));
-        }
-        if(customizerApply && customizerModal) {
-            customizerApply.addEventListener('click', () => customizerModal.classList.remove('show'));
-        }
-
-        // State Manager
-        let prefs = {
-            theme: localStorage.getItem('csl_theme') || 'light',
-            mode: localStorage.getItem('csl_mode') || 'light',
-            kbSkin: localStorage.getItem('csl_kb_skin') || 'obsidian',
-            mouseSkin: localStorage.getItem('csl_mouse_skin') || 'obsidian',
-            sound: localStorage.getItem('csl_sound') || 'blue',
-            bg: localStorage.getItem('csl_bg') || 'grid'
-        };
-
-        function applyPreferences() {
-            // Theme & Light Mode
-            if (prefs.mode === 'light') {
-                document.documentElement.setAttribute('data-mode', 'light');
-                document.documentElement.removeAttribute('data-theme');
-            } else {
-                document.documentElement.removeAttribute('data-mode');
-                if (prefs.theme === 'orange') {
-                    document.documentElement.removeAttribute('data-theme');
-                } else {
-                    document.documentElement.setAttribute('data-theme', prefs.theme);
-                }
-            }
-
-            // Keyboard Skin
-            document.documentElement.setAttribute('data-kb-skin', prefs.kbSkin);
-
-            // Mouse Skin
-            document.documentElement.setAttribute('data-mouse-skin', prefs.mouseSkin);
-
-            // Background Mode
-            document.documentElement.setAttribute('data-bg', prefs.bg);
-
-            // Active button indicators in modal
-            document.querySelectorAll('#pref-theme-pills button').forEach(b => {
-                if (prefs.mode === 'light' && b.dataset.mode === 'light') b.classList.add('active');
-                else if (prefs.mode !== 'light' && b.dataset.theme === prefs.theme) b.classList.add('active');
-                else b.classList.remove('active');
-            });
-            document.querySelectorAll('#pref-kb-skin-pills button').forEach(b => {
-                b.classList.toggle('active', b.dataset.kbskin === prefs.kbSkin);
-            });
-            document.querySelectorAll('#pref-mouse-skin-pills button').forEach(b => {
-                b.classList.toggle('active', b.dataset.mouseskin === prefs.mouseSkin);
-            });
-            document.querySelectorAll('#pref-sound-pills button').forEach(b => {
-                b.classList.toggle('active', b.dataset.sound === prefs.sound);
-            });
-            document.querySelectorAll('#pref-bg-pills button').forEach(b => {
-                b.classList.toggle('active', b.dataset.bg === prefs.bg);
-            });
-
-            // Save to localStorage
-            localStorage.setItem('csl_theme', prefs.theme);
-            localStorage.setItem('csl_mode', prefs.mode);
-            localStorage.setItem('csl_kb_skin', prefs.kbSkin);
-            localStorage.setItem('csl_mouse_skin', prefs.mouseSkin);
-            localStorage.setItem('csl_sound', prefs.sound);
-            localStorage.setItem('csl_bg', prefs.bg);
-        }
-
-        // Pill Listeners
-        document.querySelectorAll('#pref-theme-pills button').forEach(b => {
-            b.addEventListener('click', () => {
-                if (b.dataset.mode === 'light') {
-                    prefs.mode = 'light';
-                } else {
-                    prefs.mode = 'dark';
-                    prefs.theme = b.dataset.theme;
-                }
-                applyPreferences();
-        document.addEventListener('pointerdown', () => { if (labAudioCtx && labAudioCtx.state === 'suspended') labAudioCtx.resume(); }, { once: true });
-        document.addEventListener('keydown', () => { if (labAudioCtx && labAudioCtx.state === 'suspended') labAudioCtx.resume(); }, { once: true });
-            });
-        });
-
-        document.querySelectorAll('#pref-kb-skin-pills button').forEach(b => {
-            b.addEventListener('click', () => {
-                prefs.kbSkin = b.dataset.kbskin;
-                applyPreferences();
-            });
-        });
-
-        document.querySelectorAll('#pref-mouse-skin-pills button').forEach(b => {
-            b.addEventListener('click', () => {
-                prefs.mouseSkin = b.dataset.mouseskin;
-                applyPreferences();
-            });
-        });
-
-        document.querySelectorAll('#pref-sound-pills button').forEach(b => {
-            b.addEventListener('click', () => {
-                prefs.sound = b.dataset.sound;
-                applyPreferences();
-                window.playSwitchSound && window.playSwitchSound();
-            });
-        });
-
-        document.querySelectorAll('#pref-bg-pills button').forEach(b => {
-            b.addEventListener('click', () => {
-                prefs.bg = b.dataset.bg;
-                applyPreferences();
-            });
-        });
-
-        // Global High-Fidelity Audio Synthesis
-        let labAudioCtx = null;
-        window.playSwitchSound = function() {
-            const currentSound = localStorage.getItem('csl_sound') || (typeof prefs !== 'undefined' ? prefs.sound : 'blue');
-            if (currentSound === 'off') return;
-            if (!labAudioCtx) labAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            if (labAudioCtx.state === 'suspended') labAudioCtx.resume();
-            
-            const osc = labAudioCtx.createOscillator();
-            const gain = labAudioCtx.createGain();
-            osc.connect(gain);
-            gain.connect(labAudioCtx.destination);
-            const now = labAudioCtx.currentTime;
-
-            if (currentSound === 'blue') {
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(1900, now);
-                osc.frequency.exponentialRampToValueAtTime(140, now + 0.035);
-                gain.gain.setValueAtTime(0.5, now);
-                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.035);
-                osc.start(now);
-                osc.stop(now + 0.035);
-            } else if (currentSound === 'brown') {
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(550, now);
-                osc.frequency.exponentialRampToValueAtTime(90, now + 0.045);
-                gain.gain.setValueAtTime(0.6, now);
-                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.045);
-                osc.start(now);
-                osc.stop(now + 0.045);
-            } else if (currentSound === 'red') {
-                // Crisp Linear Clack (Cherry Red / Gateron Red bottom-out)
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(620, now);
-                osc.frequency.exponentialRampToValueAtTime(180, now + 0.038);
-                gain.gain.setValueAtTime(0.5, now);
-                gain.gain.exponentialRampToValueAtTime(0.005, now + 0.038);
-                osc.start(now);
-                osc.stop(now + 0.038);
-            } else if (currentSound === 'cream') {
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(850, now);
-                osc.frequency.exponentialRampToValueAtTime(120, now + 0.04);
-                gain.gain.setValueAtTime(0.55, now);
-                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.04);
-                osc.start(now);
-                osc.stop(now + 0.04);
-            }
-        };
-
-        applyPreferences();
-    })();
-
-
-
-    </script>
+    <script src="js/home.min.js"></script>
 
 
 
@@ -1082,64 +859,7 @@
     <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 
     <!-- GLOBAL UI & THEME ENGINE -->
-    <script class="global-ui-script">
-    (function() {
-        // --- Theme Engine ---
-        let currentTheme = localStorage.getItem('csl_theme') || 'light';
-        
-        function applyTheme(theme) {
-            currentTheme = theme;
-            if (theme === 'orange') {
-                document.documentElement.removeAttribute('data-theme');
-                document.documentElement.removeAttribute('data-mode');
-            } else if (theme === 'light') {
-                document.documentElement.setAttribute('data-mode', 'light');
-                document.documentElement.removeAttribute('data-theme');
-            } else {
-                document.documentElement.setAttribute('data-theme', theme);
-                document.documentElement.removeAttribute('data-mode');
-            }
-            localStorage.setItem('csl_theme', theme);
-            
-            // Update pills if they exist
-            document.querySelectorAll('[id$="pref-theme-pills"] button').forEach(p => {
-                p.classList.remove('active');
-                if (theme === 'light' && p.dataset.mode === 'light') p.classList.add('active');
-                else if (p.dataset.theme === theme) p.classList.add('active');
-            });
-        }
-        
-        applyTheme(currentTheme);
-
-        // --- Customizer Modal Logic ---
-        const themeBtn = document.getElementById('theme-toggle');
-        // Prefer the original customizer if it exists, otherwise use the global one
-        const customizerModal = document.getElementById('customizer-modal') || document.getElementById('global-customizer-modal');
-        const customizerClose = document.getElementById('customizer-close') || document.getElementById('global-customizer-close');
-        const customizerSave = document.getElementById('customizer-save') || document.getElementById('global-customizer-save');
-
-        if (themeBtn && customizerModal) {
-            themeBtn.addEventListener('click', () => {
-                customizerModal.classList.add('show');
-            });
-        }
-        if (customizerClose) customizerClose.addEventListener('click', () => customizerModal.classList.remove('show'));
-        if (customizerSave) customizerSave.addEventListener('click', () => customizerModal.classList.remove('show'));
-
-        document.querySelectorAll('[id$="pref-theme-pills"] button').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                const t = e.target.dataset.theme;
-                const m = e.target.dataset.mode;
-                if (t) applyTheme(t);
-                if (m) applyTheme(m);
-            });
-        });
-
-        
-        // --- Dropdowns ---
-        
-    })();
-    </script>
+    <script src="js/home-1.min.js"></script>
 
 
     

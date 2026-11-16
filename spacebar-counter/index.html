@@ -33,50 +33,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
-    <style>
-        .giant-spacebar-stage {
-            width: 100%;
-            height: 320px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: radial-gradient(circle at center, rgba(25, 25, 35, 0.7) 0%, rgba(8, 8, 12, 0.95) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 12px;
-            margin-bottom: 24px;
-            cursor: pointer;
-            user-select: none;
-        }
-
-        .giant-spacebar-key {
-            width: 80%;
-            max-width: 600px;
-            height: 90px;
-            background: linear-gradient(180deg, #2a2a38 0%, #161620 100%);
-            border-radius: 12px;
-            border-top: 1px solid rgba(255,255,255,0.2);
-            border-bottom: 8px solid #0a0a10;
-            border-left: 2px solid rgba(255,255,255,0.05);
-            border-right: 2px solid rgba(0,0,0,0.6);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: var(--font-heading);
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: #fff;
-            letter-spacing: 0.1em;
-            box-shadow: 0 15px 30px rgba(0,0,0,0.8);
-            transition: transform 0.05s ease, border-bottom-width 0.05s ease, box-shadow 0.05s ease;
-        }
-
-        .giant-spacebar-key.pressed {
-            transform: translateY(6px);
-            border-bottom-width: 2px;
-            box-shadow: 0 0 25px rgba(255, 95, 31, 0.6);
-            color: #ff5f1f;
-        }
-    </style>
+    <link rel="stylesheet" href="../css/spacebar-counter.min.css">
     
     <!-- SEO Foundation Schemas -->
     <script type="application/ld+json">
@@ -85,9 +42,8 @@
       "@type": "Organization",
       "name": "Click Speed Lab",
       "url": "https://www.clickspeedlab.com",
-      "logo": "https://www.clickspeedlab.com/og-image.jpg",
-      "sameAs": []
-}
+      "logo": "https://www.clickspeedlab.com/og-image.jpg"
+    }
     </script>
     <script type="application/ld+json">
     {
@@ -136,7 +92,12 @@
           "description": "Take the spacebar clicking challenge! Measure how many times you can hit the spacebar in 5, 10, or 30 seconds.",
           "applicationCategory": "GameApplication",
           "operatingSystem": "Any",
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "browserRequirements": "Requires JavaScript. Requires HTML5."
         },
         {
           "@type": "FAQPage",
@@ -423,6 +384,26 @@
                 </div>
             </div>
         </section>
+    <section class="info-section" style="margin: 2rem 0 3rem;">
+            <h2 style="font-family: var(--font-heading); font-size: 1.35rem; margin-bottom: 1rem; color: #fff;">Spacebar Speed Benchmarks &amp; Switch Technique</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem;">
+                <article class="info-card">
+                    <h3 style="color: var(--primary); font-size: 1rem; margin-top: 0;">Average vs. Pro Spacebar Speed</h3>
+                    <p style="color: var(--on-surface-variant); font-size: 0.85rem; line-height: 1.6; margin-bottom: 0;">Single-thumb tapping averages 6–8 hits per second. Alternating both thumbs or index fingers on the spacebar easily pushes scores to 12–16+ hits per second in 5s and 10s challenges.</p>
+                </article>
+                <article class="info-card">
+                    <h3 style="color: #00ffa3; font-size: 1rem; margin-top: 0;">Mechanical vs. Membrane Return</h3>
+                    <p style="color: var(--on-surface-variant); font-size: 0.85rem; line-height: 1.6; margin-bottom: 0;">Linear mechanical switches (Cherry MX Red, Gateron Yellow, or magnetic Hall-effect switches) reset higher and faster than mushy membrane domes, preventing missed rapid-fire spacebar taps.</p>
+                </article>
+            </div>
+            <h2 style="font-family: var(--font-heading); font-size: 1.3rem; margin: 2rem 0 1rem; color: #fff;">Frequently Asked Questions</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem;">
+                <article class="info-card">
+                    <h3 style="color: #fff; font-size: 0.98rem; margin-top: 0;">Does holding the spacebar count as multiple hits?</h3>
+                    <p style="color: var(--on-surface-variant); font-size: 0.85rem; line-height: 1.6; margin-bottom: 0;">No. Our spacebar counter filters out OS key-repeat events (<code>e.repeat</code>) so only genuine physical key presses are counted.</p>
+                </article>
+            </div>
+        </section>
     </main>
 
     
@@ -530,107 +511,7 @@
         </div>
     </div>
 
-    <script>
-    (function() {
-        let duration = 5;
-        let isTesting = false;
-        let hits = 0;
-        let startTime = 0;
-        let timerInterval = null;
-
-        const stage = document.getElementById('spacebarStage');
-        const key = document.getElementById('giantSpacebar');
-        const valHps = document.getElementById('valSbHps');
-        const valHits = document.getElementById('valSbHits');
-        const valPeak = document.getElementById('valSbPeak');
-        const valRank = document.getElementById('valSbRank');
-        const timerText = document.getElementById('stat-sb-timer');
-        const modal = document.getElementById('sb-result-modal');
-        const modalHps = document.getElementById('modal-sb-hps');
-        const modalRestart = document.getElementById('modal-sb-restart');
-        const btnReset = document.getElementById('btnResetSb');
-
-        function registerHit() {
-            if (!isTesting) startTest();
-            hits++;
-            valHits.textContent = hits;
-            key.classList.add('pressed');
-            setTimeout(() => key.classList.remove('pressed'), 60);
-
-            if (window.playSwitchSound) window.playSwitchSound();
-        }
-
-        stage.addEventListener('mousedown', (e) => {
-            e.preventDefault();
-            registerHit();
-        });
-
-        window.addEventListener('keydown', (e) => {
-            if (e.code === 'Space' || e.key === ' ') {
-                e.preventDefault();
-                registerHit();
-            }
-        });
-
-        function startTest() {
-            isTesting = true;
-            hits = 0;
-            startTime = performance.now();
-
-            timerInterval = setInterval(() => {
-                const elapsed = (performance.now() - startTime) / 1000;
-                const remaining = Math.max(0, duration - elapsed);
-                timerText.textContent = `TIME LEFT: ${remaining.toFixed(1)}s`;
-
-                const hps = elapsed > 0 ? (hits / elapsed) : 0;
-                valHps.textContent = hps.toFixed(1);
-
-                if (hps > parseFloat(valPeak.textContent)) {
-                    valPeak.textContent = hps.toFixed(1);
-                }
-
-                if (remaining <= 0) endTest();
-            }, 50);
-        }
-
-        function endTest() {
-            clearInterval(timerInterval);
-            isTesting = false;
-            const finalHps = (hits / duration).toFixed(1);
-            modalHps.textContent = finalHps;
-            valRank.textContent = finalHps >= 11 ? 'GODLIKE' : finalHps >= 8 ? 'PRO' : 'CASUAL';
-            modal.classList.add('show');
-        }
-
-        modalRestart.addEventListener('click', () => {
-            modal.classList.remove('show');
-            resetTest();
-        });
-
-        btnReset.addEventListener('click', resetTest);
-
-        function resetTest() {
-            clearInterval(timerInterval);
-            isTesting = false;
-            hits = 0;
-            valHps.textContent = '0.0';
-            valHits.textContent = '0';
-            valPeak.textContent = '0.0';
-            valRank.textContent = 'READY';
-            timerText.textContent = `TIME LEFT: ${duration}.0s`;
-        }
-
-        document.querySelectorAll('#sb-duration-pills button').forEach(btn => {
-            btn.addEventListener('click', () => {
-                if (isTesting) return;
-                document.querySelectorAll('#sb-duration-pills button').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                duration = parseInt(btn.dataset.duration, 10);
-                resetTest();
-            });
-        });
-    })();
-    </script>
+    <script src="../js/spacebar-counter.min.js"></script>
 
     
         
@@ -727,247 +608,7 @@
         </div>
     </div>
 
-    <script class="global-ui-script">
-(function() {
-    // --- 1. TopNav & Footer Dropdowns ---
-    document.querySelectorAll('.nav-dropdown').forEach(dropdown => {
-        const btn = dropdown.querySelector('.nav-dropdown-btn');
-        if (!btn) return;
-        btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            btn.blur();
-            const isOpen = dropdown.classList.contains('open');
-            document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('open'));
-            if (!isOpen) dropdown.classList.add('open');
-        });
-    });
-
-    document.addEventListener('click', () => {
-        document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('open'));
-        const footerDropup = document.getElementById('footer-tools-dropup');
-        if (footerDropup) footerDropup.classList.remove('open');
-    });
-
-    const footerTrigger = document.getElementById('footer-dropup-trigger');
-    const footerDropup = document.getElementById('footer-tools-dropup');
-    if (footerTrigger && footerDropup) {
-        footerTrigger.addEventListener('click', (e) => {
-            e.stopPropagation();
-            footerDropup.classList.toggle('open');
-        });
-    }
-
-    // --- 2. Customizer Modal Open / Close ---
-    const customizerModal = document.getElementById('customizer-modal');
-    const themeToggleBtn = document.getElementById('theme-toggle');
-    const customizerCloseBtn = document.getElementById('customizer-close');
-    const customizerApplyBtn = document.getElementById('customizer-apply-btn');
-    const customizerSaveBtn = document.getElementById('customizer-save');
-
-    function openCustomizer() {
-        if (customizerModal) {
-            updateModalPills();
-            customizerModal.classList.add('show');
-        }
-    }
-    function closeCustomizer() {
-        if (customizerModal) {
-            customizerModal.classList.remove('show');
-        }
-    }
-
-    if (themeToggleBtn) themeToggleBtn.addEventListener('click', openCustomizer);
-    if (customizerCloseBtn) customizerCloseBtn.addEventListener('click', closeCustomizer);
-    if (customizerApplyBtn) customizerApplyBtn.addEventListener('click', () => {
-        applyPreferences();
-        closeCustomizer();
-    });
-    if (customizerSaveBtn) customizerSaveBtn.addEventListener('click', () => {
-        applyPreferences();
-        closeCustomizer();
-    });
-
-    if (customizerModal) {
-        customizerModal.addEventListener('click', (e) => {
-            if (e.target === customizerModal) closeCustomizer();
-        });
-    }
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeCustomizer();
-    });
-
-    // --- 3. Preferences & Switch Acoustics Audio Synthesis ---
-    let labAudioCtx = null;
-    window.playSwitchSound = function(soundOverride) {
-        const currentSound = soundOverride || prefs.sound;
-        if (currentSound === 'off') return;
-        try {
-            if (!labAudioCtx) labAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            if (labAudioCtx.state === 'suspended') labAudioCtx.resume();
-            
-            const osc = labAudioCtx.createOscillator();
-            const gain = labAudioCtx.createGain();
-            osc.connect(gain);
-            gain.connect(labAudioCtx.destination);
-            const now = labAudioCtx.currentTime;
-
-            if (currentSound === 'blue') {
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(1900, now);
-                osc.frequency.exponentialRampToValueAtTime(140, now + 0.035);
-                gain.gain.setValueAtTime(0.5, now);
-                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.035);
-                osc.start(now);
-                osc.stop(now + 0.035);
-            } else if (currentSound === 'brown') {
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(550, now);
-                osc.frequency.exponentialRampToValueAtTime(90, now + 0.045);
-                gain.gain.setValueAtTime(0.6, now);
-                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.045);
-                osc.start(now);
-                osc.stop(now + 0.045);
-            } else if (currentSound === 'red') {
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(620, now);
-                osc.frequency.exponentialRampToValueAtTime(180, now + 0.038);
-                gain.gain.setValueAtTime(0.5, now);
-                gain.gain.exponentialRampToValueAtTime(0.005, now + 0.038);
-                osc.start(now);
-                osc.stop(now + 0.038);
-            } else if (currentSound === 'cream') {
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(850, now);
-                osc.frequency.exponentialRampToValueAtTime(120, now + 0.04);
-                gain.gain.setValueAtTime(0.55, now);
-                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.04);
-                osc.start(now);
-                osc.stop(now + 0.04);
-            }
-        } catch (err) {
-            // AudioContext not allowed or not supported
-        }
-    };
-
-    // State Manager
-    let prefs = {
-        theme: localStorage.getItem('csl_theme') || 'light',
-        mode: localStorage.getItem('csl_mode') || 'light',
-        kbSkin: localStorage.getItem('csl_kb_skin') || 'obsidian',
-        mouseSkin: localStorage.getItem('csl_mouse_skin') || 'obsidian',
-        sound: localStorage.getItem('csl_sound') || 'blue',
-        bg: localStorage.getItem('csl_bg') || 'grid'
-    };
-
-    // Reconcile mode & theme
-    if (prefs.mode === 'light' || prefs.theme === 'light') {
-        prefs.mode = 'light';
-        prefs.theme = 'light';
-    }
-
-    function updateModalPills() {
-        document.querySelectorAll('#pref-theme-pills button').forEach(b => {
-            if (prefs.mode === 'light' && b.dataset.mode === 'light') b.classList.add('active');
-            else if (prefs.mode !== 'light' && b.dataset.theme === prefs.theme) b.classList.add('active');
-            else b.classList.remove('active');
-        });
-        document.querySelectorAll('#pref-kb-skin-pills button').forEach(b => {
-            b.classList.toggle('active', b.dataset.kbskin === prefs.kbSkin);
-        });
-        document.querySelectorAll('#pref-mouse-skin-pills button').forEach(b => {
-            b.classList.toggle('active', b.dataset.mouseskin === prefs.mouseSkin);
-        });
-        document.querySelectorAll('#pref-sound-pills button').forEach(b => {
-            b.classList.toggle('active', b.dataset.sound === prefs.sound);
-        });
-        document.querySelectorAll('#pref-bg-pills button').forEach(b => {
-            b.classList.toggle('active', b.dataset.bg === prefs.bg);
-        });
-    }
-
-    function applyPreferences() {
-        // 1. Theme & Mode
-        if (prefs.mode === 'light') {
-            document.documentElement.setAttribute('data-mode', 'light');
-            document.documentElement.removeAttribute('data-theme');
-        } else {
-            document.documentElement.removeAttribute('data-mode');
-            if (prefs.theme === 'orange') {
-                document.documentElement.removeAttribute('data-theme');
-            } else {
-                document.documentElement.setAttribute('data-theme', prefs.theme);
-            }
-        }
-
-        // 2. Skins & Atmospheres
-        document.documentElement.setAttribute('data-kb-skin', prefs.kbSkin);
-        document.documentElement.setAttribute('data-mouse-skin', prefs.mouseSkin);
-        document.documentElement.setAttribute('data-bg', prefs.bg);
-
-        // 3. Update pill UI
-        updateModalPills();
-
-        // 4. Save to localStorage
-        localStorage.setItem('csl_theme', prefs.theme);
-        localStorage.setItem('csl_mode', prefs.mode);
-        localStorage.setItem('csl_kb_skin', prefs.kbSkin);
-        localStorage.setItem('csl_mouse_skin', prefs.mouseSkin);
-        localStorage.setItem('csl_sound', prefs.sound);
-        localStorage.setItem('csl_bg', prefs.bg);
-    }
-
-    // Pill Click Listeners
-    document.querySelectorAll('#pref-theme-pills button').forEach(b => {
-        b.addEventListener('click', (e) => {
-            e.stopPropagation();
-            if (b.dataset.mode === 'light') {
-                prefs.mode = 'light';
-                prefs.theme = 'light';
-            } else {
-                prefs.mode = 'dark';
-                prefs.theme = b.dataset.theme;
-            }
-            applyPreferences();
-        });
-    });
-
-    document.querySelectorAll('#pref-kb-skin-pills button').forEach(b => {
-        b.addEventListener('click', (e) => {
-            e.stopPropagation();
-            prefs.kbSkin = b.dataset.kbskin;
-            applyPreferences();
-        });
-    });
-
-    document.querySelectorAll('#pref-mouse-skin-pills button').forEach(b => {
-        b.addEventListener('click', (e) => {
-            e.stopPropagation();
-            prefs.mouseSkin = b.dataset.mouseskin;
-            applyPreferences();
-        });
-    });
-
-    document.querySelectorAll('#pref-sound-pills button').forEach(b => {
-        b.addEventListener('click', (e) => {
-            e.stopPropagation();
-            prefs.sound = b.dataset.sound;
-            applyPreferences();
-            window.playSwitchSound(prefs.sound);
-        });
-    });
-
-    document.querySelectorAll('#pref-bg-pills button').forEach(b => {
-        b.addEventListener('click', (e) => {
-            e.stopPropagation();
-            prefs.bg = b.dataset.bg;
-            applyPreferences();
-        });
-    });
-
-    // Initialize on load
-    applyPreferences();
-})();
-</script>
+    <script src="../js/global-ui.min.js"></script>
 
 
 <script>
