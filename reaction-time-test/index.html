@@ -107,13 +107,8 @@
       "@type": "WebSite",
       "name": "Click Speed Lab",
       "url": "https://www.clickspeedlab.com",
-      "description": "Zero-Latency Gaming Peripheral Testing Suite — CPS Test, Jitter Click Test, Butterfly Click Test, Spacebar Counter, Mouse Polling Rate, Scroll Wheel Diagnostics, Keyboard NKRO Matrix Test",
-      "potentialAction": {
-            "@type": "SearchAction",
-            "target": "https://www.clickspeedlab.com/?q={search_term_string}",
-            "query-input": "required name=search_term_string"
-      }
-}
+      "description": "Zero-Latency Gaming Peripheral Testing Suite — CPS Test, Jitter Click Test, Butterfly Click Test, Spacebar Counter, Mouse Polling Rate, Scroll Wheel Diagnostics, Keyboard NKRO Matrix Test"
+    }
     </script>
     <script type="application/ld+json">
     {
@@ -334,7 +329,7 @@
                 <button class="kinetic-btn" data-duration="1">1s</button>
                 <button class="kinetic-btn" data-duration="3">3s</button>
                 <button class="kinetic-btn" data-duration="5">5s</button>
-                <button class="kinetic-btn active" data-duration="10">10s (Official)</button>
+                <button class="kinetic-btn active" data-duration="10">10s (Standard)</button>
                 <button class="kinetic-btn" data-duration="15">15s</button>
                 <button class="kinetic-btn" data-duration="30">30s</button>
                 <button class="kinetic-btn" data-duration="60">60s</button>
@@ -391,7 +386,7 @@
 
             <div class="zone-prompt" id="zone-prompt">
                 <div class="zone-main">CLICK HERE TO ENGAGE TEST</div>
-                <div class="zone-sub" id="zone-sub">10 SECOND OFFICIAL DURATION</div>
+                <div class="zone-sub" id="zone-sub">10 SECOND STANDARD DURATION</div>
             </div>
         </div>
 
@@ -487,7 +482,7 @@
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.25rem;">
                 <article class="info-card">
                     <h3 style="color: #00ffa3; font-size: 1rem; margin-top: 0;">Monitor Refresh Rate Impact</h3>
-                    <p style="color: var(--on-surface-variant); font-size: 0.85rem; line-height: 1.6; margin-bottom: 0;">A 60Hz display updates once every 16.6ms, whereas 144Hz (6.9ms) and 240Hz (4.1ms) monitors show the green signal significantly sooner, shaving 10–15ms off your measured reaction score.</p>
+                    <p style="color: var(--on-surface-variant); font-size: 0.85rem; line-height: 1.6; margin-bottom: 0;">A 60Hz display updates once every 16.6ms, whereas 144Hz (6.9ms) and 240Hz (4.1ms) monitors show the green signal sooner. Moving from 60Hz to 240Hz cuts the average frame wait by roughly 6ms (up to about 12ms in the worst case).</p>
                 </article>
                 <article class="info-card">
                     <h3 style="color: var(--primary); font-size: 1rem; margin-top: 0;">Switch Pre-Travel &amp; Debounce</h3>
@@ -510,7 +505,7 @@
                 </article>
                 <article class="info-card">
                     <h3 style="color: #fff; font-size: 0.98rem; margin-top: 0;">How accurate is a browser-based reaction test?</h3>
-                    <p style="color: var(--on-surface-variant); font-size: 0.85rem; line-height: 1.6; margin-bottom: 0;">Our reaction timer uses sub-millisecond <code>performance.now()</code> timestamps synchronized to <code>requestAnimationFrame</code>, eliminating server round-trip delay and giving consistent hardware-limited readings.</p>
+                    <p style="color: var(--on-surface-variant); font-size: 0.85rem; line-height: 1.6; margin-bottom: 0;">The timer uses high-resolution <code>performance.now()</code> timestamps and runs entirely in your browser, so there is no server round-trip. Your display refresh rate, browser, and mouse still add a few milliseconds, so compare scores on the same setup.</p>
                 </article>
                 <article class="info-card">
                     <h3 style="color: #fff; font-size: 0.98rem; margin-top: 0;">Can USB polling rate affect reaction speed?</h3>
@@ -748,8 +743,6 @@
             <a href="mailto:help@clickspeedlab.com" style="display: inline-flex; align-items: center; gap: 4px;">
                 <span class="material-symbols-outlined" style="font-size: 14px;">mail</span> help@clickspeedlab.com
             </a>
-            <span style="opacity: 0.3;">|</span>
-            <span>SYSTEM STATUS: OPTIMAL</span>
         </div>
     </footer>
 
