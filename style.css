@@ -4322,3 +4322,107 @@ html[data-mode="light"] #customizer-apply-btn,
 html[data-mode="light"] #global-customizer-save {
   color: #ffffff !important;
 }
+
+/* ==========================================================================
+   LIGHT STUDIO INLINE SURFACE POLISH & TRENDING TOOL COMPONENTS
+   ========================================================================== */
+html[data-mode="light"] *[style*="rgba(14, 14, 18"],
+html[data-mode="light"] *[style*="rgba(14,14,18"],
+html[data-mode="light"] *[style*="rgba(10, 10, 14"],
+html[data-mode="light"] *[style*="rgba(5, 5, 5"],
+html[data-mode="light"] *[style*="rgba(5,5,5"] {
+  background: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+html[data-mode="light"] .custom-modal-card *[style*="rgba(255,255,255,0.03)"],
+html[data-mode="light"] .custom-modal-card *[style*="rgba(255, 255, 255, 0.03)"] {
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+.challenge-banner {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 18px;
+  margin-bottom: 18px;
+  border-radius: 10px;
+  background: rgba(255, 95, 31, 0.12);
+  border: 1px solid var(--primary);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+.challenge-banner.show {
+  display: flex;
+}
+html[data-mode="light"] .challenge-banner {
+  background: #fff7ed !important;
+  color: #0f172a !important;
+}
+
+.tool-panel {
+  background: rgba(14, 14, 18, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+html[data-mode="light"] .tool-panel {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05) !important;
+}
+
+.tool-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+}
+
+.tool-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.tool-input,
+.tool-select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 600;
+  box-sizing: border-box;
+}
+.tool-input:focus,
+.tool-select:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+html[data-mode="light"] .tool-input,
+html[data-mode="light"] .tool-select {
+  background: #f8fafc !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #0f172a !important;
+}
+.tool-select option {
+  background: #121218;
+  color: #ffffff;
+}
+html[data-mode="light"] .tool-select option {
+  background: #ffffff;
+  color: #0f172a;
+}

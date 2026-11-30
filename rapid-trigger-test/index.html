@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapid Trigger & Snap Tap (SOCD) Tester | Click Speed Lab</title>
+    <meta name="theme-color" content="#FF5F1F">
+    <meta name="author" content="Click Speed Lab">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="description" content="Test Hall-effect Rapid Trigger reset speed, A/D counter-strafe overlap (SOCD), and mechanical key chatter directly in your browser with millisecond timing.">
+    <link rel="canonical" href="https://www.clickspeedlab.com/rapid-trigger-test/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.clickspeedlab.com/rapid-trigger-test/">
+    <meta property="og:title" content="Rapid Trigger & Snap Tap (SOCD) Tester | Click Speed Lab">
+    <meta property="og:description" content="Test Hall-effect Rapid Trigger reset speed, A/D counter-strafe overlap (SOCD), and mechanical key chatter directly in your browser with millisecond timing.">
+    <meta property="og:image" content="https://www.clickspeedlab.com/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:site_name" content="Click Speed Lab">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Rapid Trigger & Snap Tap (SOCD) Tester | Click Speed Lab">
+    <meta name="twitter:description" content="Test Hall-effect Rapid Trigger reset speed, A/D counter-strafe overlap (SOCD), and mechanical key chatter directly in your browser with millisecond timing.">
+    <meta name="twitter:image" content="https://www.clickspeedlab.com/og-image.jpg">
+
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="manifest" href="../manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800;900&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap">
+    <link rel="stylesheet" href="../style.min.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Rapid Trigger & SOCD Counter-Strafe Tester",
+          "url": "https://www.clickspeedlab.com/rapid-trigger-test/",
+          "description": "Test Hall-effect Rapid Trigger reset speed, A/D counter-strafe overlap (SOCD), and mechanical key chatter directly in your browser with millisecond timing.",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript. Requires HTML5.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What does this Rapid Trigger and SOCD tester measure?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It measures the millisecond gap between releasing A (or D) and pressing the opposite movement key, detects simultaneous A+D overlap (SOCD), and flags key chatter under 15ms."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why does counter-strafe overlap matter in Valorant and CS2?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Pressing A and D at the exact same time without SOCD resolution cancels or slows your stop. Keeping overlap near 0% with a sub-30ms switchover gap sharpens first-bullet accuracy."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does it work with Hall-effect keyboards like Wooting or Razer?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Any USB or wireless keyboard—magnetic Hall-effect or mechanical—reports keydown and keyup timestamps directly to the browser."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Click Speed Lab",
+      "url": "https://www.clickspeedlab.com",
+      "logo": "https://www.clickspeedlab.com/og-image.jpg"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Click Speed Lab",
+      "url": "https://www.clickspeedlab.com",
+      "description": "Gaming Peripheral Testing Suite — CPS Test, eDPI Calculator, Double-Click Test, Rapid Trigger Tester, Mouse Polling Rate & Keyboard NKRO Test"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.clickspeedlab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Rapid Trigger & SOCD Test",
+          "item": "https://www.clickspeedlab.com/rapid-trigger-test/"
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <header class="stitch-topnav">
+        <div class="topnav-left">
+            <a href="../" class="stitch-brand">
+                CLICK SPEED <span class="sub">LAB</span>
+            </a>
+            <nav class="stitch-navlinks">
+                <a href="../" class="stitch-navlink ">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span>OVERVIEW</span>
+                </a>
+
+                <!-- Mouse Diagnostics Expandable Dropdown -->
+                <div class="nav-dropdown">
+                    <button class="stitch-navlink nav-dropdown-btn active" type="button">
+                        <span class="material-symbols-outlined">mouse</span>
+                        <span>MOUSE TESTS</span>
+                        <span class="material-symbols-outlined nav-arrow">expand_more</span>
+                    </button>
+                    <div class="nav-dropdown-menu">
+                        <a href="../cps-test/" class="nav-dropdown-item ">
+                            <span class="material-symbols-outlined item-icon" style="color: var(--primary);">speed</span>
+                            <div class="item-content">
+                                <div class="item-title">Standard CPS Test</div>
+                                <div class="item-desc">Benchmark clicks per second in 1s, 5s, 10s, 60s</div>
+                            </div>
+                        </a>
+                        <a href="../jitter-click-test/" class="nav-dropdown-item ">
+                            <span class="material-symbols-outlined item-icon" style="color: #00ffa3;">vibration</span>
+                            <div class="item-content">
+                                <div class="item-title">Jitter Click Test</div>
+                                <div class="item-desc">Arm muscle tremor technique & safety guide</div>
+                            </div>
+                        </a>
+                        <a href="../butterfly-click-test/" class="nav-dropdown-item ">
+                            <span class="material-symbols-outlined item-icon" style="color: #00e5ff;">flutter</span>
+                            <div class="item-content">
+                                <div class="item-title">Butterfly Click Test</div>
+                                <div class="item-desc">Two-finger alternating double-click benchmark</div>
+                            </div>
+                        </a>
+                        <a href="../kohi-click-test/" class="nav-dropdown-item">
+                            <span class="material-symbols-outlined item-icon" style="color: #e11d48;">swords</span>
+                            <div class="item-content">
+                                <div class="item-title">Kohi Click Test (PvP)</div>
+                                <div class="item-desc">10-second Minecraft PvP combat standard</div>
+                            </div>
+                        </a>
+                        <a href="../drag-click-test/" class="nav-dropdown-item">
+                            <span class="material-symbols-outlined item-icon" style="color: #8b5cf6;">swipe</span>
+                            <div class="item-content">
+                                <div class="item-title">Drag Click Test</div>
+                                <div class="item-desc">Surface friction & switch bounce benchmark</div>
+                            </div>
+                        </a>
+                        <a href="../reaction-time-test/" class="nav-dropdown-item ">
+                            <span class="material-symbols-outlined item-icon" style="color: #f59e0b;">timer</span>
+                            <div class="item-content">
+                                <div class="item-title">Reaction Time Test</div>
+                                <div class="item-desc">Visual reflex stopwatch & millisecond reaction</div>
+                            </div>
+                        </a>
+                        <a href="../mouse-polling-rate-test/" class="nav-dropdown-item ">
+                            <span class="material-symbols-outlined item-icon" style="color: var(--aero-blue);">track_changes</span>
+                            <div class="item-content">
+                                <div class="item-title">Mouse Polling Rate (Hz)</div>
+                                <div class="item-desc">Sensor reporting frequency (1000Hz - 8000Hz)</div>
+                            </div>
+                        </a>
+                        <a href="../mouse-scroll-test/" class="nav-dropdown-item ">
+                            <span class="material-symbols-outlined item-icon" style="color: #ff9900;">swap_vertical_circle</span>
+                            <div class="item-content">
+                                <div class="item-title">Scroll Speed & Encoder</div>
+                                <div class="item-desc">Notches/sec & reverse-scroll fault detector</div>
+                            </div>
+                        </a>
+                        <a href="../double-click-test/" class="nav-dropdown-item ">
+                            <span class="material-symbols-outlined item-icon" style="color: #f43f5e;">ads_click</span>
+                            <div class="item-content">
+                                <div class="item-title">Double-Click Fault Test</div>
+                                <div class="item-desc">Detect worn switch bounce &amp; chatter</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Keyboard Diagnostics Expandable Dropdown -->
+                <div class="nav-dropdown">
+                    <button class="stitch-navlink nav-dropdown-btn " type="button">
+                        <span class="material-symbols-outlined">keyboard</span>
+                        <span>KEYBOARD TESTS</span>
+                        <span class="material-symbols-outlined nav-arrow">expand_more</span>
+                    </button>
+                    <div class="nav-dropdown-menu">
+                        <a href="../keyboard-ghosting-test/" class="nav-dropdown-item ">
+                            <span class="material-symbols-outlined item-icon" style="color: #c084fc;">grid_view</span>
+                            <div class="item-content">
+                                <div class="item-title">Keyboard Matrix & NKRO</div>
+                                <div class="item-desc">Simultaneous rollover & ghosting check</div>
+                            </div>
+                        </a>
+                        <a href="../spacebar-counter/" class="nav-dropdown-item ">
+                            <span class="material-symbols-outlined item-icon" style="color: #f43f5e;">space_bar</span>
+                            <div class="item-content">
+                                <div class="item-title">Spacebar Speed Test</div>
+                                <div class="item-desc">Spacebar counter & TikTok challenge benchmark</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Games Dropdown -->
+                <div class="nav-dropdown">
+                    <button class="stitch-navlink nav-dropdown-btn " type="button">
+                        <span class="material-symbols-outlined">sports_esports</span>
+                        <span>GAMES</span>
+                        <span class="material-symbols-outlined nav-arrow">expand_more</span>
+                    </button>
+                    <div class="nav-dropdown-menu">
+                        <a href="../aim-trainer/" class="nav-dropdown-item ">
+                            <span class="material-symbols-outlined item-icon" style="color: #ff4444;">my_location</span>
+                            <div class="item-content">
+                                <div class="item-title">Aim Trainer</div>
+                                <div class="item-desc">Flick, tracking & precision aim drills</div>
+                            </div>
+                        </a>
+                        <a href="../mouse-precision-game/" class="nav-dropdown-item ">
+                            <span class="material-symbols-outlined item-icon" style="color: #00ffa3;">route</span>
+                            <div class="item-content">
+                                <div class="item-title">Mouse Precision Game</div>
+                                <div class="item-desc">Steady-hand maze navigation challenge</div>
+                            </div>
+                        </a>
+                        <a href="../edpi-calculator/" class="nav-dropdown-item ">
+                            <span class="material-symbols-outlined item-icon" style="color: #00e5ff;">tune</span>
+                            <div class="item-content">
+                                <div class="item-title">eDPI &amp; Sens Converter</div>
+                                <div class="item-desc">Convert cm/360 across Valorant, CS2 &amp; more</div>
+                            </div>
+                        </a>
+                        <a href="../wasd-warrior/" class="nav-dropdown-item ">
+                            <span class="material-symbols-outlined item-icon" style="color: #00e5ff;">gamepad</span>
+                            <div class="item-content">
+                                <div class="item-title">WASD Warrior</div>
+                                <div class="item-desc">Left-hand gaming key reaction trainer</div>
+                            </div>
+                        </a>
+                        <a href="../type-blaster/" class="nav-dropdown-item ">
+                            <span class="material-symbols-outlined item-icon" style="color: #a78bfa;">rocket_launch</span>
+                            <div class="item-content">
+                                <div class="item-title">Type Blaster</div>
+                                <div class="item-desc">Arcade typing defense game</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            
+                <button class="fullscreen-btn" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()" title="Toggle Fullscreen">
+                    <span class="material-symbols-outlined">fullscreen</span>
+                </button>
+            </nav>
+        </div>
+        <div class="topnav-right">
+
+            <button class="topnav-icon-btn" id="theme-toggle" title="Switch Theme Palette" style="cursor: pointer;">
+                <span class="material-symbols-outlined">palette</span>
+            </button>
+            <div class="status-pill">
+                <span class="status-dot"></span>
+                SYSTEM ONLINE
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top: 24px;">
+        <div class="page-header" style="margin-bottom: 24px;">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <div class="telemetry-icon-box" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 10px;">
+                    <span class="material-symbols-outlined" style="font-size: 26px; color: var(--primary);">bolt</span>
+                </div>
+                <div>
+                    <h1 style="font-family: var(--font-heading); font-size: 1.8rem; margin: 0;">RAPID TRIGGER &amp; SOCD TESTER</h1>
+                    <div class="page-header-subtitle" style="margin-top: 4px; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.14em;">MEASURE A/D COUNTER-STRAFE SWITCHOVER TIMING, SOCD OVERLAP &amp; KEY CHATTER</div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="test-controls-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+            <span style="font-family:var(--font-mono); font-size:0.82rem; color:var(--text-muted);">Alternate <strong style="color:var(--primary);">A</strong> and <strong style="color:var(--aero-blue);">D</strong> keys rapidly as if counter-strafing in-game.</span>
+            <button class="kinetic-btn" id="rt-reset-btn" type="button">Reset Stats</button>
+        </div>
+
+        <div class="metric-cards-grid">
+            <div class="mc-card emerald">
+                <div class="mc-label">AVG SWITCHOVER GAP</div>
+                <div class="mc-value" id="rt-avg-gap">-- ms</div>
+                <div class="stat-unit" style="font-size:0.7rem;color:var(--text-muted);font-family:var(--font-mono);">RELEASE TO PRESS</div>
+            </div>
+            <div class="mc-card cyan">
+                <div class="mc-label">LAST TRANSITION</div>
+                <div class="mc-value" id="rt-last-gap">-- ms</div>
+                <div class="stat-unit" style="font-size:0.7rem;color:var(--text-muted);font-family:var(--font-mono);">A ↔ D LATENCY</div>
+            </div>
+            <div class="mc-card orange">
+                <div class="mc-label">SOCD OVERLAP</div>
+                <div class="mc-value" id="rt-overlap">0%</div>
+                <div class="stat-unit" style="font-size:0.7rem;color:var(--text-muted);font-family:var(--font-mono);">SIMULTANEOUS A+D</div>
+            </div>
+            <div class="mc-card purple">
+                <div class="mc-label">KEY CHATTER (&lt;15MS)</div>
+                <div class="mc-value" id="rt-chatter">0</div>
+                <div class="stat-unit" style="font-size:0.7rem;color:var(--text-muted);font-family:var(--font-mono);">DOUBLE ACTUATIONS</div>
+            </div>
+        </div>
+
+        <section class="tool-panel" aria-label="Counter-Strafe Key Visualizer">
+            <div style="display:flex; justify-content:center; align-items:center; gap:24px; padding:24px 0;">
+                <div class="stitch-key" id="rt-key-a" style="width:96px; height:96px; font-size:2rem; display:flex; align-items:center; justify-content:center;">A</div>
+                <span class="material-symbols-outlined" style="font-size:2rem; color:var(--text-muted);">sync_alt</span>
+                <div class="stitch-key" id="rt-key-d" style="width:96px; height:96px; font-size:2rem; display:flex; align-items:center; justify-content:center;">D</div>
+            </div>
+            <div id="rt-event-log" style="margin-top:14px; border-top:1px solid rgba(255,255,255,0.08); padding-top:10px;"></div>
+        </section>
+
+        <section class="info-section" style="margin:2rem 0 3.5rem;">
+            <h2 style="font-family:var(--font-heading); font-size:1.4rem; margin-bottom:1rem;">Rapid Trigger, SOCD &amp; Counter-Strafe Guide</h2>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1.25rem;">
+                <article class="info-card">
+                    <h3 style="color:#00ffa3; font-size:1rem; margin-top:0;">What Is Rapid Trigger?</h3>
+                    <p style="color:var(--on-surface-variant); font-size:0.85rem; line-height:1.6; margin-bottom:0;">Unlike fixed-point mechanical switches, magnetic Hall-effect switches reset the instant your finger moves upward—cutting release-to-press counter-strafe gaps down to 10–25ms.</p>
+                </article>
+                <article class="info-card">
+                    <h3 style="color:var(--primary); font-size:1rem; margin-top:0;">Understanding SOCD Overlap</h3>
+                    <p style="color:var(--on-surface-variant); font-size:0.85rem; line-height:1.6; margin-bottom:0;">SOCD (Simultaneous Opposing Cardinal Directions) happens when A and D are held together. Clean manual timing keeps overlap near 0% without relying on hardware SOCD overrides.</p>
+                </article>
+                <article class="info-card">
+                    <h3 style="color:var(--aero-blue); font-size:1rem; margin-top:0;">Detecting Key Chatter</h3>
+                    <p style="color:var(--on-surface-variant); font-size:0.85rem; line-height:1.6; margin-bottom:0;">If a single press registers twice under 15ms, your switch may have dust or contact bounce, or your Rapid Trigger sensitivity is set too low (0.1mm) for your finger stability.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Customization & Settings Modal -->
+    <div class="custom-modal-backdrop" id="customizer-modal">
+        <div class="custom-modal-card" style="max-width: 620px; text-align: left; max-height: 85vh; overflow-y: auto;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 12px;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <span class="material-symbols-outlined" style="color: var(--primary);">tune</span>
+                    <h2 style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 800; margin: 0; color: #fff;">LAB CUSTOMIZATION & PREFERENCES</h2>
+                </div>
+                <button id="customizer-close" style="background: transparent; border: none; color: var(--text-muted); cursor: pointer; font-size: 1.5rem; line-height: 1;">&times;</button>
+            </div>
+
+            <!-- 1. Color Palette & Mode -->
+            <div style="margin-bottom: 18px;">
+                <label style="display: block; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase;">1. Color Palette & Lighting Theme</label>
+                <div class="mode-pills" id="pref-theme-pills" style="display: flex; gap: 6px; flex-wrap: wrap;">
+                    <button class="kinetic-btn" data-theme="orange">Velocity Orange</button>
+                    <button class="kinetic-btn" data-theme="cyan">Cyber Cyan</button>
+                    <button class="kinetic-btn" data-theme="emerald">Matrix Emerald</button>
+                    <button class="kinetic-btn" data-theme="purple">Synthwave Violet</button>
+                    <button class="kinetic-btn" data-mode="light">Light Studio</button>
+                </div>
+            </div>
+
+            <!-- 2. Keyboard Keycap Skin -->
+            <div style="margin-bottom: 18px;">
+                <label style="display: block; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase;">2. Keyboard Keycap Theme</label>
+                <div class="mode-pills" id="pref-kb-skin-pills" style="display: flex; gap: 6px; flex-wrap: wrap;">
+                    <button class="kinetic-btn" data-kbskin="obsidian">Obsidian Black</button>
+                    <button class="kinetic-btn" data-kbskin="retro">Retro 90s Classic</button>
+                    <button class="kinetic-btn" data-kbskin="chalk">Chalk Minimal</button>
+                    <button class="kinetic-btn" data-kbskin="cyberpunk">Cyberpunk 2077</button>
+                    <button class="kinetic-btn" data-kbskin="pudding">Pudding RGB</button>
+                </div>
+            </div>
+
+            <!-- 3. Mouse Hardware Skin -->
+            <div style="margin-bottom: 18px;">
+                <label style="display: block; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase;">3. Mouse Hardware Skin</label>
+                <div class="mode-pills" id="pref-mouse-skin-pills" style="display: flex; gap: 6px; flex-wrap: wrap;">
+                    <button class="kinetic-btn" data-mouseskin="obsidian">Obsidian Stealth</button>
+                    <button class="kinetic-btn" data-mouseskin="ghost">Ghost White</button>
+                    <button class="kinetic-btn" data-mouseskin="cyberpunk">Cyberpunk Racer</button>
+                    <button class="kinetic-btn" data-mouseskin="honeycomb">Honeycomb Mesh</button>
+                </div>
+            </div>
+
+            <!-- 4. Switch Acoustics Audio -->
+            <div style="margin-bottom: 18px;">
+                <label style="display: block; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase;">4. Switch Acoustics Profile</label>
+                <div class="mode-pills" id="pref-sound-pills" style="display: flex; gap: 6px; flex-wrap: wrap;">
+                    <button class="kinetic-btn" data-sound="blue">Blue Clicky</button>
+                    <button class="kinetic-btn" data-sound="brown">Brown Thock</button>
+                    <button class="kinetic-btn" data-sound="red">Red Linear</button>
+                    <button class="kinetic-btn" data-sound="cream">Cream Pop</button>
+                    <button class="kinetic-btn" data-sound="off">Mute / Off</button>
+                </div>
+            </div>
+
+            <!-- 5. Background Atmosphere -->
+            <div style="margin-bottom: 24px;">
+                <label style="display: block; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase;">5. Background Atmosphere</label>
+                <div class="mode-pills" id="pref-bg-pills" style="display: flex; gap: 6px; flex-wrap: wrap;">
+                    <button class="kinetic-btn" data-bg="grid">Laser Grid</button>
+                    <button class="kinetic-btn" data-bg="matrix">Matrix Digital</button>
+                    <button class="kinetic-btn" data-bg="clean">Clean Minimal</button>
+                </div>
+            </div>
+
+            <button class="kinetic-btn-orange" id="customizer-apply-btn" style="width: 100%; padding: 12px; font-size: 0.85rem;">
+                SAVE & APPLY PREFERENCES
+            </button>
+        </div>
+    </div>
+    <!-- Unified CoreLume Footer -->
+    <footer class="stitch-footer">
+        <div class="footer-left" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <span>&copy; 2024&ndash;2026 CLICK SPEED LAB</span>
+            <span style="opacity: 0.3;">|</span>
+            <a href="https://corelumetech.in" target="_blank" rel="noopener noreferrer">CORELUMETECH.IN</a>
+            <span style="opacity: 0.3;">|</span>
+            <a href="../about/">ABOUT</a>
+            <span style="opacity: 0.3;">|</span>
+            <a href="../contact/">CONTACT</a>
+            <span style="opacity: 0.3;">|</span>
+            <a href="../privacy/">PRIVACY</a>
+            <span style="opacity: 0.3;">|</span>
+            <a href="../terms/">TERMS</a>
+        </div>
+
+        <!-- Center: CoreLume Suite Expandable Tools Dropup Menu -->
+        <div class="footer-dropup footer-tools-dropup" id="footer-tools-dropup">
+            <button class="footer-dropup-btn" id="footer-dropup-trigger" type="button">
+                <span class="live-dot"></span>
+                <span class="material-symbols-outlined icon">construction</span>
+                <span>OTHER TOOLS</span>
+                <span class="material-symbols-outlined arrow">expand_less</span>
+            </button>
+            <div class="footer-dropup-menu">
+                <div class="footer-dropup-header">
+                    <span class="material-symbols-outlined">apps</span>
+                    <span>CORELUME WEB TOOLS SUITE</span>
+                </div>
+                <div class="footer-tools-grid">
+                    <a href="https://calculator.corelumetech.in/" target="_blank" rel="noopener noreferrer" class="footer-tool-item">
+                        <span class="material-symbols-outlined tool-icon" style="color: #00e5ff;">calculate</span>
+                        <div class="tool-info">
+                            <div class="tool-name">Omni-Calculator</div>
+                            <div class="tool-desc">All-in-one math, finance & unit converter</div>
+                        </div>
+                        <span class="material-symbols-outlined ext-icon">arrow_outward</span>
+                    </a>
+                    <a href="https://text-tools.corelumetech.in/" target="_blank" rel="noopener noreferrer" class="footer-tool-item">
+                        <span class="material-symbols-outlined tool-icon" style="color: #00ffa3;">format_shapes</span>
+                        <div class="tool-info">
+                            <div class="tool-name">Text Utils</div>
+                            <div class="tool-desc">Case conversion, formatting & word statistics</div>
+                        </div>
+                        <span class="material-symbols-outlined ext-icon">arrow_outward</span>
+                    </a>
+                    <a href="https://password-generator.corelumetech.in/" target="_blank" rel="noopener noreferrer" class="footer-tool-item">
+                        <span class="material-symbols-outlined tool-icon" style="color: #ff5f1f;">lock</span>
+                        <div class="tool-info">
+                            <div class="tool-name">Password Generator</div>
+                            <div class="tool-desc">High-entropy cryptographic passphrases</div>
+                        </div>
+                        <span class="material-symbols-outlined ext-icon">arrow_outward</span>
+                    </a>
+                    <a href="https://dev-tools.corelumetech.in/" target="_blank" rel="noopener noreferrer" class="footer-tool-item">
+                        <span class="material-symbols-outlined tool-icon" style="color: #c084fc;">code</span>
+                        <div class="tool-info">
+                            <div class="tool-name">Dev Utils</div>
+                            <div class="tool-desc">JSON formatters, base64, regex & encoders</div>
+                        </div>
+                        <span class="material-symbols-outlined ext-icon">arrow_outward</span>
+                    </a>
+                    <a href="https://qr-generator.corelumetech.in/" target="_blank" rel="noopener noreferrer" class="footer-tool-item">
+                        <span class="material-symbols-outlined tool-icon" style="color: #38bdf8;">qr_code_2</span>
+                        <div class="tool-info">
+                            <div class="tool-name">QR Generator</div>
+                            <div class="tool-desc">Vector QR codes with custom styling & logos</div>
+                        </div>
+                        <span class="material-symbols-outlined ext-icon">arrow_outward</span>
+                    </a>
+                    <a href="https://color-generator.corelumetech.in/" target="_blank" rel="noopener noreferrer" class="footer-tool-item">
+                        <span class="material-symbols-outlined tool-icon" style="color: #f43f5e;">palette</span>
+                        <div class="tool-info">
+                            <div class="tool-name">Color Master</div>
+                            <div class="tool-desc">Color palette generator, contrast & gradients</div>
+                        </div>
+                        <span class="material-symbols-outlined ext-icon">arrow_outward</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-right" style="display: flex; align-items: center; gap: 14px;">
+            <a href="mailto:help@clickspeedlab.com" style="display: inline-flex; align-items: center; gap: 4px;">
+                <span class="material-symbols-outlined" style="font-size: 14px;">mail</span> help@clickspeedlab.com
+            </a>
+        </div>
+    </footer>
+
+    <script src="../js/rapid-trigger-test.min.js"></script>
+    <script src="../js/global-ui.min.js"></script>
+</body>
+</html>

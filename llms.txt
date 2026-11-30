@@ -33,3 +33,7 @@ Click Speed Lab provides scientific diagnostic benchmarks for computer mice and 
 - [Contact Support](https://www.clickspeedlab.com/contact/): Hardware anomaly reporting, partnership inquiries, and telemetry support.
 - [Privacy Policy](https://www.clickspeedlab.com/privacy/): Data protection disclosures, local storage usage, and zero keystroke logging guarantee.
 - [Terms of Service](https://www.clickspeedlab.com/terms/): Usage guidelines, anti-bot policy, and diagnostic disclaimers.
+
+- [eDPI Calculator & Sensitivity Converter](https://www.clickspeedlab.com/edpi-calculator/): Calculate eDPI, cm/360, and convert mouse sensitivity across Valorant, CS2, Apex Legends, Marvel Rivals, and Deadlock.
+- [Mouse Double-Click & Switch Fault Test](https://www.clickspeedlab.com/double-click-test/): Detect unintended switch bounce and mechanical chatter across all mouse buttons.
+- [Rapid Trigger & SOCD Tester](https://www.clickspeedlab.com/rapid-trigger-test/): Measure A/D counter-strafe switchover latency, SOCD overlap, and key chatter.
