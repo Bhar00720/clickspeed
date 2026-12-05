@@ -4656,6 +4656,121 @@ html[data-mode="light"] .telemetry-card > a[class*="kinetic-btn"]:hover {
   height: 250px !important;
 }
 
+/* ==========================================================================
+   MOBILE & TABLET RESPONSIVE POLISH (<= 900px / <= 680px)
+   ========================================================================== */
+@media (max-width: 900px) {
+  html, body {
+    overflow-x: hidden !important;
+  }
+  .stitch-topnav {
+    position: sticky !important;
+    top: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 10px 14px !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+  .topnav-left {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    flex: 1 1 100% !important;
+    min-width: 0 !important;
+  }
+  .stitch-brand {
+    padding-right: 92px !important;
+  }
+  .topnav-right {
+    position: absolute !important;
+    top: 8px !important;
+    right: 14px !important;
+  }
+  .stitch-navlinks {
+    flex-wrap: wrap !important;
+    gap: 4px !important;
+    width: 100% !important;
+  }
+  .stitch-navlink {
+    padding: 6px 10px !important;
+    font-size: 0.7rem !important;
+  }
+  .stitch-main {
+    padding-top: 16px !important;
+    padding-bottom: 24px !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+  .nav-dropdown-menu {
+    position: fixed !important;
+    left: 12px !important;
+    right: 12px !important;
+    top: auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: calc(100vw - 24px) !important;
+    max-height: 70vh !important;
+    overflow-y: auto !important;
+  }
+  .stitch-footer {
+    position: static !important;
+    height: auto !important;
+    min-height: 0 !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    text-align: center !important;
+    padding: 14px 14px !important;
+    gap: 10px !important;
+  }
+  .stitch-footer .footer-left,
+  .stitch-footer .footer-right {
+    white-space: normal !important;
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+  }
+  .footer-dropup-menu {
+    position: fixed !important;
+    left: 12px !important;
+    right: 12px !important;
+    bottom: 12px !important;
+    width: auto !important;
+    max-width: calc(100vw - 24px) !important;
+    transform: none !important;
+    max-height: 70vh !important;
+    overflow-y: auto !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .metric-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .mc-value {
+    font-size: 1.4rem !important;
+  }
+  .page-header h1 {
+    font-size: 1.35rem !important;
+    line-height: 1.2 !important;
+  }
+  .test-status-banner,
+  .toolbar,
+  .test-controls-bar {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+  }
+  .mode-pills {
+    width: 100% !important;
+    flex-wrap: wrap !important;
+  }
+  .custom-modal-card {
+    width: 94% !important;
+    padding: 20px 16px !important;
+    max-height: 88vh !important;
+  }
+}
+
 /* Light Studio Result Modal Contrast Fix (no white-on-white text) */
 html[data-mode="light"] .custom-modal-card {
   background: #ffffff !important;
