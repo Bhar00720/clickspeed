@@ -4624,6 +4624,38 @@ html[data-mode="light"] .telemetry-card > a[class*="kinetic-btn"]:hover {
   padding-bottom: 64px !important;
 }
 
+/* Compact Above-the-Fold Test Layout (Stats + Stage visible together without scrolling) */
+.test-status-banner {
+  padding: 10px 16px !important;
+  margin-bottom: 12px !important;
+}
+.metric-cards-grid {
+  gap: 12px !important;
+  margin-bottom: 14px !important;
+}
+.mc-card {
+  padding: 12px 16px !important;
+}
+.clickzone-stage {
+  min-height: 240px !important;
+}
+.scroll-wheel-3d-stage {
+  height: 230px !important;
+  margin-bottom: 16px !important;
+}
+.scroll-direction-indicator {
+  top: 14px !important;
+}
+.wheel-centerpiece {
+  height: 110px !important;
+}
+.kohi-stage {
+  height: 260px !important;
+}
+.drag-strip-stage {
+  height: 250px !important;
+}
+
 /* Light Studio Result Modal Contrast Fix (no white-on-white text) */
 html[data-mode="light"] .custom-modal-card {
   background: #ffffff !important;
