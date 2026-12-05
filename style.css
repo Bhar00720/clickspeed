@@ -4582,9 +4582,45 @@ html[data-mode="light"] .telemetry-card > a[class*="kinetic-btn"]:hover {
   border-color: var(--primary) !important;
 }
 
-/* Compact Unified Footer */
+/* Compact Unified Footer (Static Flow — Non-Bulky) */
 .stitch-footer {
-  padding: 12px 24px !important;
+  position: static !important;
+  margin-top: 48px !important;
+  padding: 14px 28px !important;
   min-height: 44px !important;
-  font-size: 0.75rem !important;
+  height: auto !important;
+  font-size: 0.72rem !important;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.stitch-main {
+  padding-bottom: 24px !important;
+}
+
+/* Strip 3D drop-shadow / text-shadow from all buttons */
+.kinetic-btn,
+.kinetic-btn-orange,
+.kinetic-btn-emerald,
+.kinetic-btn-blue,
+.kinetic-btn-purple,
+.kinetic-btn-outline {
+  filter: none !important;
+  text-shadow: none !important;
+}
+
+/* Ensure full 104-key Keyboard Matrix fits cleanly without clipping */
+.stitch-main:has(#kb-stage) {
+  max-width: 1320px !important;
+}
+.keyboard-stage {
+  overflow-x: auto !important;
+  padding: 24px 16px !important;
+  box-shadow: none !important;
+  background: #11131a !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+html[data-mode="light"] .keyboard-stage {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
 }

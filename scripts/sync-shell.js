@@ -3,8 +3,8 @@ const path = require('path');
 
 function buildHeader(prefix, activeSlug) {
   const isActive = (s) => (activeSlug === s ? 'active' : '');
-  const mouseActive = ['cps-test', 'kohi-click-test', 'drag-click-test', 'butterfly-click-test', 'jitter-click-test', 'mouse-polling-rate-test', 'mouse-scroll-test', 'double-click-test'].includes(activeSlug) ? 'active' : '';
-  const kbActive = ['keyboard-ghosting-test', 'spacebar-counter', 'reaction-time-test', 'rapid-trigger-test'].includes(activeSlug) ? 'active' : '';
+  const mouseActive = ['cps-test', 'kohi-click-test', 'drag-click-test', 'butterfly-click-test', 'jitter-click-test', 'mouse-polling-rate-test', 'mouse-scroll-test', 'double-click-test', 'reaction-time-test'].includes(activeSlug) ? 'active' : '';
+  const kbActive = ['keyboard-ghosting-test', 'spacebar-counter', 'rapid-trigger-test'].includes(activeSlug) ? 'active' : '';
   const gameActive = ['aim-trainer', 'mouse-precision-game', 'edpi-calculator', 'wasd-warrior', 'type-blaster'].includes(activeSlug) ? 'active' : '';
 
   return `<header class="stitch-topnav">
@@ -86,6 +86,13 @@ function buildHeader(prefix, activeSlug) {
                                 <div class="item-desc">Detect worn switch bounce &amp; chatter</div>
                             </div>
                         </a>
+                        <a href="${prefix}reaction-time-test/" class="nav-dropdown-item ${isActive('reaction-time-test')}">
+                            <span class="material-symbols-outlined item-icon">timer</span>
+                            <div class="item-content">
+                                <div class="item-title">Reaction Time Test</div>
+                                <div class="item-desc">Visual reflex latency in milliseconds</div>
+                            </div>
+                        </a>
                     </div>
                 </div>
 
@@ -108,13 +115,6 @@ function buildHeader(prefix, activeSlug) {
                             <div class="item-content">
                                 <div class="item-title">Spacebar Counter</div>
                                 <div class="item-desc">Rapid-fire spacebar speed challenge</div>
-                            </div>
-                        </a>
-                        <a href="${prefix}reaction-time-test/" class="nav-dropdown-item ${isActive('reaction-time-test')}">
-                            <span class="material-symbols-outlined item-icon">timer</span>
-                            <div class="item-content">
-                                <div class="item-title">Reaction Time Test</div>
-                                <div class="item-desc">Visual reflex latency in milliseconds</div>
                             </div>
                         </a>
                         <a href="${prefix}rapid-trigger-test/" class="nav-dropdown-item ${isActive('rapid-trigger-test')}">
