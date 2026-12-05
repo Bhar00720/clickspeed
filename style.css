@@ -4845,3 +4845,37 @@ html[data-mode="light"] .keyboard-stage {
   display: none !important;
   content: none !important;
 }
+
+/* ==========================================================================
+   DESKTOP 3-COLUMN COCKPIT LAYOUT (LEFT STATS | STAGE | RIGHT STATS)
+   ========================================================================== */
+@media (min-width: 1024px) {
+  .test-cockpit {
+    display: grid;
+    grid-template-columns: 215px minmax(0, 1fr) 215px;
+    grid-template-rows: auto auto;
+    gap: 14px;
+    align-items: stretch;
+    margin-bottom: 20px;
+  }
+  .test-cockpit > .metric-cards-grid {
+    display: contents !important;
+  }
+  .test-cockpit > .metric-cards-grid > .mc-card {
+    margin-bottom: 0 !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .test-cockpit > .metric-cards-grid > .mc-card:nth-child(1) { grid-column: 1; grid-row: 1; }
+  .test-cockpit > .metric-cards-grid > .mc-card:nth-child(2) { grid-column: 1; grid-row: 2; }
+  .test-cockpit > .metric-cards-grid > .mc-card:nth-child(3) { grid-column: 3; grid-row: 1; }
+  .test-cockpit > .metric-cards-grid > .mc-card:nth-child(4) { grid-column: 3; grid-row: 2; }
+  .test-cockpit > .cockpit-center {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-bottom: 0 !important;
+    height: 100% !important;
+    min-height: 250px !important;
+  }
+}
