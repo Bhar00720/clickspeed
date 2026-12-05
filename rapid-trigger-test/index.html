@@ -125,81 +125,78 @@
 <body>
     <header class="stitch-topnav">
         <div class="topnav-left">
-            <a href="../" class="stitch-brand">
-                CLICK SPEED <span class="sub">LAB</span>
+            <a href="../" class="stitch-brand" aria-label="Click Speed Lab Home">
+                <svg class="brand-logo" width="26" height="26" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect width="36" height="36" rx="8" fill="var(--primary)"/>
+                    <path d="M18 8L25 22L20 20L18 28L13 18L17 20L18 8Z" fill="#fff"/>
+                </svg>
+                <span>CLICK SPEED LAB</span>
             </a>
-            <nav class="stitch-navlinks">
+
+            <nav class="stitch-navlinks" aria-label="Main Navigation">
                 <a href="../" class="stitch-navlink ">
                     <span class="material-symbols-outlined">dashboard</span>
                     <span>OVERVIEW</span>
                 </a>
 
-                <!-- Mouse Diagnostics Expandable Dropdown -->
                 <div class="nav-dropdown">
-                    <button class="stitch-navlink nav-dropdown-btn active" type="button">
+                    <button class="stitch-navlink nav-dropdown-btn " type="button">
                         <span class="material-symbols-outlined">mouse</span>
                         <span>MOUSE TESTS</span>
                         <span class="material-symbols-outlined nav-arrow">expand_more</span>
                     </button>
                     <div class="nav-dropdown-menu">
                         <a href="../cps-test/" class="nav-dropdown-item ">
-                            <span class="material-symbols-outlined item-icon" style="color: var(--primary);">speed</span>
+                            <span class="material-symbols-outlined item-icon">speed</span>
                             <div class="item-content">
                                 <div class="item-title">Standard CPS Test</div>
-                                <div class="item-desc">Benchmark clicks per second in 1s, 5s, 10s, 60s</div>
+                                <div class="item-desc">Clicks per second in 1s, 5s, 10s, 60s</div>
                             </div>
                         </a>
-                        <a href="../jitter-click-test/" class="nav-dropdown-item ">
-                            <span class="material-symbols-outlined item-icon" style="color: #00ffa3;">vibration</span>
+                        <a href="../kohi-click-test/" class="nav-dropdown-item ">
+                            <span class="material-symbols-outlined item-icon">swords</span>
                             <div class="item-content">
-                                <div class="item-title">Jitter Click Test</div>
-                                <div class="item-desc">Arm muscle tremor technique & safety guide</div>
+                                <div class="item-title">Kohi Click Test</div>
+                                <div class="item-desc">Classic 10s Minecraft PvP CPS test</div>
+                            </div>
+                        </a>
+                        <a href="../drag-click-test/" class="nav-dropdown-item ">
+                            <span class="material-symbols-outlined item-icon">swipe_vertical</span>
+                            <div class="item-content">
+                                <div class="item-title">Drag Click Test</div>
+                                <div class="item-desc">Friction burst CPS &amp; debounce check</div>
                             </div>
                         </a>
                         <a href="../butterfly-click-test/" class="nav-dropdown-item ">
-                            <span class="material-symbols-outlined item-icon" style="color: #00e5ff;">flutter</span>
+                            <span class="material-symbols-outlined item-icon">touch_app</span>
                             <div class="item-content">
                                 <div class="item-title">Butterfly Click Test</div>
-                                <div class="item-desc">Two-finger alternating double-click benchmark</div>
+                                <div class="item-desc">Alternating two-finger CPS benchmark</div>
                             </div>
                         </a>
-                        <a href="../kohi-click-test/" class="nav-dropdown-item">
-                            <span class="material-symbols-outlined item-icon" style="color: #e11d48;">swords</span>
+                        <a href="../jitter-click-test/" class="nav-dropdown-item ">
+                            <span class="material-symbols-outlined item-icon">vibration</span>
                             <div class="item-content">
-                                <div class="item-title">Kohi Click Test (PvP)</div>
-                                <div class="item-desc">10-second Minecraft PvP combat standard</div>
-                            </div>
-                        </a>
-                        <a href="../drag-click-test/" class="nav-dropdown-item">
-                            <span class="material-symbols-outlined item-icon" style="color: #8b5cf6;">swipe</span>
-                            <div class="item-content">
-                                <div class="item-title">Drag Click Test</div>
-                                <div class="item-desc">Surface friction & switch bounce benchmark</div>
-                            </div>
-                        </a>
-                        <a href="../reaction-time-test/" class="nav-dropdown-item ">
-                            <span class="material-symbols-outlined item-icon" style="color: #f59e0b;">timer</span>
-                            <div class="item-content">
-                                <div class="item-title">Reaction Time Test</div>
-                                <div class="item-desc">Visual reflex stopwatch & millisecond reaction</div>
+                                <div class="item-title">Jitter Click Test</div>
+                                <div class="item-desc">Forearm tremor burst &amp; stability</div>
                             </div>
                         </a>
                         <a href="../mouse-polling-rate-test/" class="nav-dropdown-item ">
-                            <span class="material-symbols-outlined item-icon" style="color: var(--aero-blue);">track_changes</span>
+                            <span class="material-symbols-outlined item-icon">sensors</span>
                             <div class="item-content">
-                                <div class="item-title">Mouse Polling Rate (Hz)</div>
-                                <div class="item-desc">Sensor reporting frequency (1000Hz - 8000Hz)</div>
+                                <div class="item-title">Mouse Polling Rate</div>
+                                <div class="item-desc">Measure 125Hz to 8000Hz sensor rate</div>
                             </div>
                         </a>
                         <a href="../mouse-scroll-test/" class="nav-dropdown-item ">
-                            <span class="material-symbols-outlined item-icon" style="color: #ff9900;">swap_vertical_circle</span>
+                            <span class="material-symbols-outlined item-icon">swap_vertical_circle</span>
                             <div class="item-content">
-                                <div class="item-title">Scroll Speed & Encoder</div>
-                                <div class="item-desc">Notches/sec & reverse-scroll fault detector</div>
+                                <div class="item-title">Mouse Scroll Test</div>
+                                <div class="item-desc">Wheel speed &amp; encoder fault check</div>
                             </div>
                         </a>
                         <a href="../double-click-test/" class="nav-dropdown-item ">
-                            <span class="material-symbols-outlined item-icon" style="color: #f43f5e;">ads_click</span>
+                            <span class="material-symbols-outlined item-icon">ads_click</span>
                             <div class="item-content">
                                 <div class="item-title">Double-Click Fault Test</div>
                                 <div class="item-desc">Detect worn switch bounce &amp; chatter</div>
@@ -208,98 +205,105 @@
                     </div>
                 </div>
 
-                <!-- Keyboard Diagnostics Expandable Dropdown -->
                 <div class="nav-dropdown">
-                    <button class="stitch-navlink nav-dropdown-btn " type="button">
+                    <button class="stitch-navlink nav-dropdown-btn active" type="button">
                         <span class="material-symbols-outlined">keyboard</span>
                         <span>KEYBOARD TESTS</span>
                         <span class="material-symbols-outlined nav-arrow">expand_more</span>
                     </button>
                     <div class="nav-dropdown-menu">
                         <a href="../keyboard-ghosting-test/" class="nav-dropdown-item ">
-                            <span class="material-symbols-outlined item-icon" style="color: #c084fc;">grid_view</span>
+                            <span class="material-symbols-outlined item-icon">grid_view</span>
                             <div class="item-content">
-                                <div class="item-title">Keyboard Matrix & NKRO</div>
-                                <div class="item-desc">Simultaneous rollover & ghosting check</div>
+                                <div class="item-title">Keyboard Matrix &amp; NKRO</div>
+                                <div class="item-desc">Simultaneous rollover &amp; ghosting check</div>
                             </div>
                         </a>
                         <a href="../spacebar-counter/" class="nav-dropdown-item ">
-                            <span class="material-symbols-outlined item-icon" style="color: #f43f5e;">space_bar</span>
+                            <span class="material-symbols-outlined item-icon">space_bar</span>
                             <div class="item-content">
-                                <div class="item-title">Spacebar Speed Test</div>
-                                <div class="item-desc">Spacebar counter & TikTok challenge benchmark</div>
+                                <div class="item-title">Spacebar Counter</div>
+                                <div class="item-desc">Rapid-fire spacebar speed challenge</div>
+                            </div>
+                        </a>
+                        <a href="../reaction-time-test/" class="nav-dropdown-item ">
+                            <span class="material-symbols-outlined item-icon">timer</span>
+                            <div class="item-content">
+                                <div class="item-title">Reaction Time Test</div>
+                                <div class="item-desc">Visual reflex latency in milliseconds</div>
+                            </div>
+                        </a>
+                        <a href="../rapid-trigger-test/" class="nav-dropdown-item active">
+                            <span class="material-symbols-outlined item-icon">bolt</span>
+                            <div class="item-content">
+                                <div class="item-title">Rapid Trigger &amp; SOCD</div>
+                                <div class="item-desc">A/D counter-strafe reset &amp; chatter</div>
                             </div>
                         </a>
                     </div>
                 </div>
 
-                <!-- Games Dropdown -->
                 <div class="nav-dropdown">
                     <button class="stitch-navlink nav-dropdown-btn " type="button">
                         <span class="material-symbols-outlined">sports_esports</span>
-                        <span>GAMES</span>
+                        <span>GAMES &amp; TOOLS</span>
                         <span class="material-symbols-outlined nav-arrow">expand_more</span>
                     </button>
                     <div class="nav-dropdown-menu">
                         <a href="../aim-trainer/" class="nav-dropdown-item ">
-                            <span class="material-symbols-outlined item-icon" style="color: #ff4444;">my_location</span>
+                            <span class="material-symbols-outlined item-icon">my_location</span>
                             <div class="item-content">
                                 <div class="item-title">Aim Trainer</div>
-                                <div class="item-desc">Flick, tracking & precision aim drills</div>
+                                <div class="item-desc">Flick, tracking &amp; precision aim drills</div>
                             </div>
                         </a>
                         <a href="../mouse-precision-game/" class="nav-dropdown-item ">
-                            <span class="material-symbols-outlined item-icon" style="color: #00ffa3;">route</span>
+                            <span class="material-symbols-outlined item-icon">route</span>
                             <div class="item-content">
                                 <div class="item-title">Mouse Precision Game</div>
-                                <div class="item-desc">Steady-hand maze navigation challenge</div>
+                                <div class="item-desc">Steady-hand maze navigation test</div>
                             </div>
                         </a>
                         <a href="../edpi-calculator/" class="nav-dropdown-item ">
-                            <span class="material-symbols-outlined item-icon" style="color: #00e5ff;">tune</span>
+                            <span class="material-symbols-outlined item-icon">tune</span>
                             <div class="item-content">
                                 <div class="item-title">eDPI &amp; Sens Converter</div>
-                                <div class="item-desc">Convert cm/360 across Valorant, CS2 &amp; more</div>
+                                <div class="item-desc">Match cm/360 across Valorant, CS2 &amp; more</div>
+                            </div>
+                        </a>
+                        <a href="../wasd-warrior/" class="nav-dropdown-item ">
+                            <span class="material-symbols-outlined item-icon">gamepad</span>
+                            <div class="item-content">
+                                <div class="item-title">WASD Warrior</div>
+                                <div class="item-desc">Movement key reflex trainer</div>
+                            </div>
+                        </a>
+                        <a href="../type-blaster/" class="nav-dropdown-item ">
+                            <span class="material-symbols-outlined item-icon">rocket_launch</span>
+                            <div class="item-content">
+                                <div class="item-title">Type Blaster</div>
+                                <div class="item-desc">Arcade typing speed &amp; WPM survival</div>
                             </div>
                         </a>
                         <a href="https://tanks.game.corelumetech.in/" target="_blank" rel="noopener noreferrer" class="nav-dropdown-item">
-                            <span class="material-symbols-outlined item-icon" style="color: #22c55e;">stadia_controller</span>
+                            <span class="material-symbols-outlined item-icon">stadia_controller</span>
                             <div class="item-content">
                                 <div class="item-title">Tank Battle Arena &nearr;</div>
                                 <div class="item-desc">Play CoreLume multiplayer tank combat</div>
                             </div>
                         </a>
-                        <a href="../wasd-warrior/" class="nav-dropdown-item ">
-                            <span class="material-symbols-outlined item-icon" style="color: #00e5ff;">gamepad</span>
-                            <div class="item-content">
-                                <div class="item-title">WASD Warrior</div>
-                                <div class="item-desc">Left-hand gaming key reaction trainer</div>
-                            </div>
-                        </a>
-                        <a href="../type-blaster/" class="nav-dropdown-item ">
-                            <span class="material-symbols-outlined item-icon" style="color: #a78bfa;">rocket_launch</span>
-                            <div class="item-content">
-                                <div class="item-title">Type Blaster</div>
-                                <div class="item-desc">Arcade typing defense game</div>
-                            </div>
-                        </a>
                     </div>
                 </div>
-            
-                <button class="fullscreen-btn" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()" title="Toggle Fullscreen">
-                    <span class="material-symbols-outlined">fullscreen</span>
-                </button>
             </nav>
         </div>
-        <div class="topnav-right">
 
-            <button class="topnav-icon-btn" id="theme-toggle" title="Switch Theme Palette" style="cursor: pointer;">
-                <span class="material-symbols-outlined">palette</span>
+        <div class="topnav-right">
+            <button class="topnav-icon-btn" id="mode-quick-toggle" type="button" title="Toggle Light / Dark Mode" aria-label="Toggle Light or Dark Mode" style="cursor: pointer;">
+                <span class="material-symbols-outlined" style="font-size: 18px;">dark_mode</span>
             </button>
-            <div class="status-pill">
-                <span class="status-dot"></span>
-                SYSTEM ONLINE
-            </div>
+            <button class="topnav-icon-btn" id="theme-toggle" type="button" title="Preferences &amp; Appearance" aria-label="Preferences and Appearance" style="cursor: pointer;">
+                <span class="material-symbols-outlined" style="font-size: 18px;">tune</span>
+            </button>
         </div>
     </header>
 
@@ -374,81 +378,10 @@
     </main>
 
     <!-- Customization & Settings Modal -->
-    <div class="custom-modal-backdrop" id="customizer-modal">
-        <div class="custom-modal-card" style="max-width: 620px; text-align: left; max-height: 85vh; overflow-y: auto;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 12px;">
-                <div style="display: flex; align-items: center; gap: 8px;">
-                    <span class="material-symbols-outlined" style="color: var(--primary);">tune</span>
-                    <h2 style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 800; margin: 0; color: #fff;">LAB CUSTOMIZATION & PREFERENCES</h2>
-                </div>
-                <button id="customizer-close" style="background: transparent; border: none; color: var(--text-muted); cursor: pointer; font-size: 1.5rem; line-height: 1;">&times;</button>
-            </div>
-
-            <!-- 1. Color Palette & Mode -->
-            <div style="margin-bottom: 18px;">
-                <label style="display: block; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase;">1. Color Palette & Lighting Theme</label>
-                <div class="mode-pills" id="pref-theme-pills" style="display: flex; gap: 6px; flex-wrap: wrap;">
-                    <button class="kinetic-btn" data-theme="orange">Velocity Orange</button>
-                    <button class="kinetic-btn" data-theme="cyan">Cyber Cyan</button>
-                    <button class="kinetic-btn" data-theme="emerald">Matrix Emerald</button>
-                    <button class="kinetic-btn" data-theme="purple">Synthwave Violet</button>
-                    <button class="kinetic-btn" data-mode="light">Light Studio</button>
-                </div>
-            </div>
-
-            <!-- 2. Keyboard Keycap Skin -->
-            <div style="margin-bottom: 18px;">
-                <label style="display: block; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase;">2. Keyboard Keycap Theme</label>
-                <div class="mode-pills" id="pref-kb-skin-pills" style="display: flex; gap: 6px; flex-wrap: wrap;">
-                    <button class="kinetic-btn" data-kbskin="obsidian">Obsidian Black</button>
-                    <button class="kinetic-btn" data-kbskin="retro">Retro 90s Classic</button>
-                    <button class="kinetic-btn" data-kbskin="chalk">Chalk Minimal</button>
-                    <button class="kinetic-btn" data-kbskin="cyberpunk">Cyberpunk 2077</button>
-                    <button class="kinetic-btn" data-kbskin="pudding">Pudding RGB</button>
-                </div>
-            </div>
-
-            <!-- 3. Mouse Hardware Skin -->
-            <div style="margin-bottom: 18px;">
-                <label style="display: block; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase;">3. Mouse Hardware Skin</label>
-                <div class="mode-pills" id="pref-mouse-skin-pills" style="display: flex; gap: 6px; flex-wrap: wrap;">
-                    <button class="kinetic-btn" data-mouseskin="obsidian">Obsidian Stealth</button>
-                    <button class="kinetic-btn" data-mouseskin="ghost">Ghost White</button>
-                    <button class="kinetic-btn" data-mouseskin="cyberpunk">Cyberpunk Racer</button>
-                    <button class="kinetic-btn" data-mouseskin="honeycomb">Honeycomb Mesh</button>
-                </div>
-            </div>
-
-            <!-- 4. Switch Acoustics Audio -->
-            <div style="margin-bottom: 18px;">
-                <label style="display: block; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase;">4. Switch Acoustics Profile</label>
-                <div class="mode-pills" id="pref-sound-pills" style="display: flex; gap: 6px; flex-wrap: wrap;">
-                    <button class="kinetic-btn" data-sound="blue">Blue Clicky</button>
-                    <button class="kinetic-btn" data-sound="brown">Brown Thock</button>
-                    <button class="kinetic-btn" data-sound="red">Red Linear</button>
-                    <button class="kinetic-btn" data-sound="cream">Cream Pop</button>
-                    <button class="kinetic-btn" data-sound="off">Mute / Off</button>
-                </div>
-            </div>
-
-            <!-- 5. Background Atmosphere -->
-            <div style="margin-bottom: 24px;">
-                <label style="display: block; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase;">5. Background Atmosphere</label>
-                <div class="mode-pills" id="pref-bg-pills" style="display: flex; gap: 6px; flex-wrap: wrap;">
-                    <button class="kinetic-btn" data-bg="grid">Laser Grid</button>
-                    <button class="kinetic-btn" data-bg="matrix">Matrix Digital</button>
-                    <button class="kinetic-btn" data-bg="clean">Clean Minimal</button>
-                </div>
-            </div>
-
-            <button class="kinetic-btn-orange" id="customizer-apply-btn" style="width: 100%; padding: 12px; font-size: 0.85rem;">
-                SAVE & APPLY PREFERENCES
-            </button>
-        </div>
-    </div>
+    
     <!-- Unified CoreLume Footer -->
     <footer class="stitch-footer">
-        <div class="footer-left" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+        <div class="footer-left" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
             <span>&copy; 2024&ndash;2026 CLICK SPEED LAB</span>
             <span style="opacity: 0.3;">|</span>
             <a href="https://corelumetech.in" target="_blank" rel="noopener noreferrer">CORELUMETECH.IN</a>
@@ -462,11 +395,10 @@
             <a href="../terms/">TERMS</a>
         </div>
 
-        <!-- Center: CoreLume Suite Expandable Tools Dropup Menu -->
         <div class="footer-dropup footer-tools-dropup" id="footer-tools-dropup">
             <button class="footer-dropup-btn" id="footer-dropup-trigger" type="button">
                 <span class="live-dot"></span>
-                <span class="material-symbols-outlined icon">construction</span>
+                <span class="material-symbols-outlined icon">apps</span>
                 <span>OTHER TOOLS</span>
                 <span class="material-symbols-outlined arrow">expand_less</span>
             </button>
@@ -477,23 +409,23 @@
                 </div>
                 <div class="footer-tools-grid">
                     <a href="https://calculator.corelumetech.in/" target="_blank" rel="noopener noreferrer" class="footer-tool-item">
-                        <span class="material-symbols-outlined tool-icon" style="color: #00e5ff;">calculate</span>
+                        <span class="material-symbols-outlined tool-icon">calculate</span>
                         <div class="tool-info">
                             <div class="tool-name">Omni-Calculator</div>
-                            <div class="tool-desc">All-in-one math, finance & unit converter</div>
+                            <div class="tool-desc">All-in-one math, finance &amp; unit converter</div>
                         </div>
                         <span class="material-symbols-outlined ext-icon">arrow_outward</span>
                     </a>
                     <a href="https://text-tools.corelumetech.in/" target="_blank" rel="noopener noreferrer" class="footer-tool-item">
-                        <span class="material-symbols-outlined tool-icon" style="color: #00ffa3;">format_shapes</span>
+                        <span class="material-symbols-outlined tool-icon">format_shapes</span>
                         <div class="tool-info">
                             <div class="tool-name">Text Utils</div>
-                            <div class="tool-desc">Case conversion, formatting & word statistics</div>
+                            <div class="tool-desc">Case conversion, formatting &amp; word statistics</div>
                         </div>
                         <span class="material-symbols-outlined ext-icon">arrow_outward</span>
                     </a>
                     <a href="https://password-generator.corelumetech.in/" target="_blank" rel="noopener noreferrer" class="footer-tool-item">
-                        <span class="material-symbols-outlined tool-icon" style="color: #ff5f1f;">lock</span>
+                        <span class="material-symbols-outlined tool-icon">lock</span>
                         <div class="tool-info">
                             <div class="tool-name">Password Generator</div>
                             <div class="tool-desc">High-entropy cryptographic passphrases</div>
@@ -501,31 +433,31 @@
                         <span class="material-symbols-outlined ext-icon">arrow_outward</span>
                     </a>
                     <a href="https://dev-tools.corelumetech.in/" target="_blank" rel="noopener noreferrer" class="footer-tool-item">
-                        <span class="material-symbols-outlined tool-icon" style="color: #c084fc;">code</span>
+                        <span class="material-symbols-outlined tool-icon">code</span>
                         <div class="tool-info">
                             <div class="tool-name">Dev Utils</div>
-                            <div class="tool-desc">JSON formatters, base64, regex & encoders</div>
+                            <div class="tool-desc">JSON formatters, base64, regex &amp; encoders</div>
                         </div>
                         <span class="material-symbols-outlined ext-icon">arrow_outward</span>
                     </a>
                     <a href="https://qr-generator.corelumetech.in/" target="_blank" rel="noopener noreferrer" class="footer-tool-item">
-                        <span class="material-symbols-outlined tool-icon" style="color: #38bdf8;">qr_code_2</span>
+                        <span class="material-symbols-outlined tool-icon">qr_code_2</span>
                         <div class="tool-info">
                             <div class="tool-name">QR Generator</div>
-                            <div class="tool-desc">Vector QR codes with custom styling & logos</div>
+                            <div class="tool-desc">Vector QR codes with custom styling &amp; logos</div>
                         </div>
                         <span class="material-symbols-outlined ext-icon">arrow_outward</span>
                     </a>
                     <a href="https://color-generator.corelumetech.in/" target="_blank" rel="noopener noreferrer" class="footer-tool-item">
-                        <span class="material-symbols-outlined tool-icon" style="color: #f43f5e;">palette</span>
+                        <span class="material-symbols-outlined tool-icon">palette</span>
                         <div class="tool-info">
                             <div class="tool-name">Color Master</div>
-                            <div class="tool-desc">Color palette generator, contrast & gradients</div>
+                            <div class="tool-desc">Color palette generator, contrast &amp; gradients</div>
                         </div>
                         <span class="material-symbols-outlined ext-icon">arrow_outward</span>
                     </a>
                     <a href="https://tanks.game.corelumetech.in/" target="_blank" rel="noopener noreferrer" class="footer-tool-item">
-                        <span class="material-symbols-outlined tool-icon" style="color: #22c55e;">stadia_controller</span>
+                        <span class="material-symbols-outlined tool-icon">stadia_controller</span>
                         <div class="tool-info">
                             <div class="tool-name">Tank Battle Arena</div>
                             <div class="tool-desc">Play CoreLume multiplayer tank combat</div>

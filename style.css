@@ -9,45 +9,45 @@
 /* [SEO BOOST] Font @import moved to <link> tags in HTML <head> for faster LCP */
 /* ── Token Architecture ─────────────────────────────────── */
 :root {
-  /* Obsidian Surfaces */
-  --obsidian-deep:   #050505;
-  --obsidian-surface:#0E0E0E;
-  --surface-dim:     #131313;
-  --surface-container-lowest: #0e0e0e;
-  --surface-container-low:    #1c1b1b;
-  --surface-container:        #201f1f;
-  --surface-container-high:   #2a2a2a;
-  --surface-container-highest:#353534;
-  --surface-variant: #353534;
-  --surface-bright:  #3a3939;
+  /* Carbon Slate Surfaces */
+  --obsidian-deep:   #090a0f;
+  --obsidian-surface:#11131a;
+  --surface-dim:     #14161f;
+  --surface-container-lowest: #090a0f;
+  --surface-container-low:    #11131a;
+  --surface-container:        #161922;
+  --surface-container-high:   #1e222d;
+  --surface-container-highest:#272c3a;
+  --surface-variant: rgba(255, 255, 255, 0.08);
+  --surface-bright:  #2d3343;
 
-  /* Accent — Velocity Orange */
-  --velocity-orange:      #FF5F1F;
-  --velocity-orange-glow: rgba(255, 95, 31, 0.4);
-  --energy-border:        rgba(255, 95, 31, 0.3);
-  --energy-border-strong: rgba(255, 95, 31, 0.6);
+  /* Accent — Signal Ember */
+  --velocity-orange:      #ff5a1f;
+  --velocity-orange-glow: rgba(255, 90, 31, 0.25);
+  --energy-border:        rgba(255, 90, 31, 0.3);
+  --energy-border-strong: rgba(255, 90, 31, 0.55);
 
-  /* Accent — Aero Blue / Cyan */
-  --aero-blue:      #00E5FF;
-  --aero-blue-glow: rgba(0, 229, 255, 0.4);
-  --secondary-container: #00e3fd;
+  /* Accent — Precision Cyan */
+  --aero-blue:      #06b6d4;
+  --aero-blue-glow: rgba(6, 182, 212, 0.25);
+  --secondary-container: #06b6d4;
 
   /* Accent — Emerald */
-  --color-emerald:      #00FFA3;
-  --color-emerald-glow: rgba(0, 255, 163, 0.4);
+  --color-emerald:      #10b981;
+  --color-emerald-glow: rgba(16, 185, 129, 0.25);
 
   /* Text Hierarchy */
-  --signal-white:     #FFFFFF;
-  --on-surface:       #e5e2e1;
-  --on-surface-variant:#e3bfb3;
-  --text-muted:       #888888;
-  --outline:          #aa897f;
-  --outline-variant:  #5b4138;
+  --signal-white:     #f8fafc;
+  --on-surface:       #f4f4f6;
+  --on-surface-variant:#9ca3af;
+  --text-muted:       #8e94a4;
+  --outline:          #6b7280;
+  --outline-variant:  rgba(255, 255, 255, 0.1);
 
   /* Semantic */
-  --color-crimson: #ff4444;
-  --color-purple:  #a78bfa;
-  --color-warn:    #ffb59c;
+  --color-crimson: #ef4444;
+  --color-purple:  #8b5cf6;
+  --color-warn:    #f59e0b;
 
   /* Fonts */
   --font-heading: 'Sora', sans-serif;
@@ -58,15 +58,13 @@
   --primary: var(--velocity-orange);
   --primary-glow: var(--velocity-orange-glow);
   --surface: var(--obsidian-surface);
-  --surface-variant: #353534;
   --text: var(--on-surface);
-  --text-muted: #888888;
 
   /* Spacing */
   --unit: 4px;
   --gutter: 24px;
-  --topnav-h: 70px;
-  --footer-h: 36px;
+  --topnav-h: 64px;
+  --footer-h: 44px;
 }
 
 /* ── Multi-Theme Engine ─────────────────────────────────── */
@@ -4425,4 +4423,168 @@ html[data-mode="light"] .tool-select {
 html[data-mode="light"] .tool-select option {
   background: #ffffff;
   color: #0f172a;
+}
+
+/* ==========================================================================
+   MINIMALIST PRECISION REDESIGN (MONKEYTYPE x LINEAR x HUMAN BENCHMARK)
+   ========================================================================== */
+html:not([data-mode="light"]) body {
+  background: #090a0f !important;
+  color: #f4f4f6 !important;
+}
+
+.stitch-topnav {
+  height: 64px !important;
+  min-height: 64px !important;
+  padding: 0 28px !important;
+  background: rgba(9, 10, 15, 0.86) !important;
+  backdrop-filter: blur(14px) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+html[data-mode="light"] .stitch-topnav {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+.stitch-main {
+  max-width: 1180px !important;
+  margin: 0 auto !important;
+  padding-top: 88px !important;
+  padding-bottom: 84px !important;
+  padding-left: 24px !important;
+  padding-right: 24px !important;
+}
+@media (max-width: 900px) {
+  .stitch-topnav {
+    height: auto !important;
+    padding: 10px 16px !important;
+  }
+  .stitch-main {
+    padding-top: 108px !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+}
+
+.page-header, .stitch-hero, .game-hero {
+  margin-top: 12px !important;
+  margin-bottom: 24px !important;
+}
+
+/* Strip polygon clip-path & heavy neon shadows */
+.clip-nick {
+  clip-path: none !important;
+  border-radius: 12px !important;
+}
+
+.telemetry-card,
+.info-card,
+.graph-card,
+.mc-card,
+.tool-panel {
+  border-radius: 12px !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  background: #11131a !important;
+  box-shadow: none !important;
+  transition: border-color 0.18s ease, transform 0.18s ease !important;
+}
+
+.telemetry-card:hover {
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  transform: translateY(-2px);
+}
+
+html[data-mode="light"] .telemetry-card,
+html[data-mode="light"] .info-card,
+html[data-mode="light"] .graph-card,
+html[data-mode="light"] .mc-card,
+html[data-mode="light"] .tool-panel {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+}
+
+html[data-mode="light"] .telemetry-card:hover {
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06) !important;
+}
+
+/* Quiet, crisp badges instead of loud neon tags */
+.tag-badge {
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: #9ca3af !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  font-size: 0.68rem !important;
+  letter-spacing: 0.06em !important;
+}
+html[data-mode="light"] .tag-badge {
+  background: #f1f5f9 !important;
+  color: #475569 !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+/* Tabular numbers to prevent layout jitter during live benchmarks */
+.mc-value,
+#stat-cps,
+#stat-clicks,
+#stat-time,
+#stat-peak,
+#val-edpi,
+#val-cm360,
+#val-in360,
+#val-converted-sens {
+  font-variant-numeric: tabular-nums !important;
+}
+
+/* Clean Click Zone */
+.clickzone-stage {
+  border-radius: 14px !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  background: #11131a !important;
+  box-shadow: none !important;
+  transition: border-color 0.15s ease, transform 0.08s ease !important;
+}
+.clickzone-stage:hover {
+  border-color: var(--primary) !important;
+}
+.clickzone-stage:active {
+  transform: scale(0.996);
+}
+html[data-mode="light"] .clickzone-stage {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+/* Clean uniform CTA buttons inside homepage & tool cards */
+.telemetry-card > a[class*="kinetic-btn"] {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #f4f4f6 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 8px !important;
+  font-weight: 700 !important;
+  font-size: 0.8rem !important;
+  letter-spacing: 0.04em !important;
+  box-shadow: none !important;
+}
+.telemetry-card > a[class*="kinetic-btn"]:hover {
+  background: var(--primary) !important;
+  color: #ffffff !important;
+  border-color: var(--primary) !important;
+}
+html[data-mode="light"] .telemetry-card > a[class*="kinetic-btn"] {
+  background: #f8fafc !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+}
+html[data-mode="light"] .telemetry-card > a[class*="kinetic-btn"]:hover {
+  background: var(--primary) !important;
+  color: #ffffff !important;
+  border-color: var(--primary) !important;
+}
+
+/* Compact Unified Footer */
+.stitch-footer {
+  padding: 12px 24px !important;
+  min-height: 44px !important;
+  font-size: 0.75rem !important;
 }
