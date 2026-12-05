@@ -4624,3 +4624,23 @@ html[data-mode="light"] .keyboard-stage {
   background: #ffffff !important;
   border: 1px solid #e2e8f0 !important;
 }
+
+/* ==========================================================================
+   BUTTON CLIP-PATH & CARD TOP-STRIP CLEANUP
+   ========================================================================== */
+.kinetic-btn,
+.kinetic-btn-orange,
+.kinetic-btn-emerald,
+.kinetic-btn-blue,
+.kinetic-btn-purple,
+.kinetic-btn-outline,
+.telemetry-card,
+.clip-nick {
+  clip-path: none !important;
+  -webkit-clip-path: none !important;
+}
+
+.telemetry-card::before {
+  display: none !important;
+  content: none !important;
+}
