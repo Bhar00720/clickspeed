@@ -307,6 +307,11 @@
                         </a>
                     </div>
                 </div>
+
+                <a href="../guides/" class="stitch-navlink ">
+                    <span class="material-symbols-outlined">menu_book</span>
+                    <span>GUIDES</span>
+                </a>
             </nav>
         </div>
 
@@ -565,6 +570,17 @@
                     <p style="color: var(--on-surface-variant); font-size: 0.85rem; line-height: 1.6; margin-bottom: 0;">Yes. Standard 125Hz office mice add up to 8ms of input polling delay, whereas 1000Hz&ndash;8000Hz gaming mice report clicks within 0.125ms&ndash;1ms.</p>
                 </article>
             </div>
+        </section>
+    
+        <section class="info-section" style="margin:2rem 0 3rem;">
+            <h2 style="font-family:var(--font-heading);font-size:1.35rem;margin-bottom:0.75rem;">Reaction Time Breakdown: Human Biology vs. Hardware Delay</h2>
+            <p style="color:var(--on-surface-variant);font-size:0.9rem;line-height:1.7;">
+                Every millisecond shown on a browser reaction test is the sum of two chains: your <strong>biological visual processing loop</strong> (retina to visual cortex to motor signal in your finger) plus your <strong>system input-output pipeline</strong> (GPU frame render, monitor refresh scanout, mouse switch actuation, and USB polling). Understanding both lets you spot whether a 230ms score reflects normal human latency or a 60Hz office display and wireless power-saving mouse adding 30ms of hardware overhead.
+            </p>
+            <div style="overflow-x:auto;margin:1.25rem 0 2rem;"><table style="width:100%;border-collapse:collapse;font-family:var(--font-mono);"><thead><tr><th style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);text-align:left;color:var(--text-muted);font-size:0.75rem;text-transform:uppercase;">Reaction Time Tier</th><th style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);text-align:left;color:var(--text-muted);font-size:0.75rem;text-transform:uppercase;">5-Round Average</th><th style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);text-align:left;color:var(--text-muted);font-size:0.75rem;text-transform:uppercase;">Percentile Context</th></tr></thead><tbody><tr><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">Elite Esports</td><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">145 &ndash; 175 ms</td><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">Top 1%&ndash;5% (240Hz+ display &amp; optical/low-debounce mouse)</td></tr><tr><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">Competitive Gamer</td><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">180 &ndash; 210 ms</td><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">Strong reflexes for tactical FPS &amp; fighting games</td></tr><tr><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">Average Adult</td><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">215 &ndash; 265 ms</td><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">Typical baseline on standard 60Hz&ndash;120Hz setups</td></tr><tr><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">Fatigued / High Input Lag</td><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">275+ ms</td><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">Check sleep, hydration, or 60Hz / Bluetooth mouse delay</td></tr></tbody></table></div>
+            <p style="color:var(--on-surface-variant);font-size:0.9rem;line-height:1.7;">
+                For the cleanest benchmark, close background video streams, keep your mouse on wired or 1000Hz+ 2.4GHz wireless mode, and run a 5-trial average. You can also test your cursor snap speed in our <a href="../aim-trainer/" style="color:var(--primary);">Aim Trainer</a> or check your mouse polling interval on the <a href="../mouse-polling-rate-test/" style="color:var(--primary);">Mouse Polling Rate Test</a>.
+            </p>
         </section>
     </main>
 

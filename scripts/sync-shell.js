@@ -178,6 +178,11 @@ function buildHeader(prefix, activeSlug) {
                         </a>
                     </div>
                 </div>
+
+                <a href="${prefix}guides/" class="stitch-navlink ${activeSlug === 'guides' || activeSlug.startsWith('guides/') ? 'active' : ''}">
+                    <span class="material-symbols-outlined">menu_book</span>
+                    <span>GUIDES</span>
+                </a>
             </nav>
         </div>
 
@@ -315,14 +320,26 @@ function stripCustomizerModal(html) {
   return html;
 }
 
-const pages = ['index.html', ...fs.readdirSync('.', { withFileTypes: true })
-  .filter(d => d.isDirectory() && fs.existsSync(path.join(d.name, 'index.html')))
-  .map(d => `${d.name}/index.html`)];
+function findAllPages(dir = '.', rel = '') {
+  const out = [];
+  if (fs.existsSync(path.join(dir, 'index.html'))) {
+    out.push(rel ? `${rel}/index.html` : 'index.html');
+  }
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (!entry.isDirectory() || entry.name.startsWith('.') || ['node_modules', 'css', 'js', 'scripts'].includes(entry.name)) continue;
+    const subRel = rel ? `${rel}/${entry.name}` : entry.name;
+    out.push(...findAllPages(path.join(dir, entry.name), subRel));
+  }
+  return out;
+}
+
+const pages = findAllPages();
 
 for (const page of pages) {
   const isRoot = page === 'index.html';
-  const prefix = isRoot ? '' : '../';
-  const slug = isRoot ? '' : path.dirname(page);
+  const slug = isRoot ? '' : path.dirname(page).replace(/\\/g, '/');
+  const depth = isRoot ? 0 : slug.split('/').length;
+  const prefix = depth === 0 ? '' : '../'.repeat(depth);
   let html = fs.readFileSync(page, 'utf8');
 
   // 1. Replace <header class="stitch-topnav">...</header>

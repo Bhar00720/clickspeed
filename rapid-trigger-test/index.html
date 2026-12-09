@@ -294,6 +294,11 @@
                         </a>
                     </div>
                 </div>
+
+                <a href="../guides/" class="stitch-navlink ">
+                    <span class="material-symbols-outlined">menu_book</span>
+                    <span>GUIDES</span>
+                </a>
             </nav>
         </div>
 
@@ -376,6 +381,21 @@
                     <p style="color:var(--on-surface-variant); font-size:0.85rem; line-height:1.6; margin-bottom:0;">If a single press registers twice under 15ms, your switch may have dust or contact bounce, or your Rapid Trigger sensitivity is set too low (0.1mm) for your finger stability.</p>
                 </article>
             </div>
+        </section>
+    
+        <section class="info-section" style="margin:2rem 0 3rem;">
+            <h2 style="font-family:var(--font-heading);font-size:1.35rem;margin-bottom:0.75rem;">How to Benchmark Counter-Strafe Switchover &amp; Rapid Trigger</h2>
+            <p style="color:var(--on-surface-variant);font-size:0.9rem;line-height:1.7;">
+                In tactical shooters like Counter-Strike 2 and Valorant, your movement velocity drops to zero fastest when you release one directional key (such as <strong>A</strong>) and immediately tap the opposite key (<strong>D</strong>) without holding both simultaneously. Mechanical switches require the stem to travel back up past a fixed reset point before re-actuating, whereas magnetic Hall-effect switches with Rapid Trigger reset the moment upward travel begins.
+            </p>
+            <p style="color:var(--on-surface-variant);font-size:0.9rem;line-height:1.7;">
+                Use the Rapid Trigger &amp; SOCD Tester by alternating <strong>A</strong> and <strong>D</strong> in realistic 10&ndash;20 strafe bursts. Watch two metrics together: your <strong>Avg Switchover Gap</strong> (how many milliseconds elapse between releasing one key and pressing the other) and your <strong>SOCD Overlap %</strong> (how often both keys are pressed at the exact same time).
+            </p>
+            <div style="overflow-x:auto;margin:1.25rem 0 2rem;"><table style="width:100%;border-collapse:collapse;font-family:var(--font-mono);"><thead><tr><th style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);text-align:left;color:var(--text-muted);font-size:0.75rem;text-transform:uppercase;">Counter-Strafe Tier</th><th style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);text-align:left;color:var(--text-muted);font-size:0.75rem;text-transform:uppercase;">Switchover Gap</th><th style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);text-align:left;color:var(--text-muted);font-size:0.75rem;text-transform:uppercase;">SOCD Overlap</th><th style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);text-align:left;color:var(--text-muted);font-size:0.75rem;text-transform:uppercase;">In-Game Impact</th></tr></thead><tbody><tr><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">Pro / Hall-Effect Tuned</td><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">10 &ndash; 25 ms</td><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">0% &ndash; 5%</td><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">Near-instant stop for first-bullet accuracy</td></tr><tr><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">Competitive Mechanical</td><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">26 &ndash; 45 ms</td><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">5% &ndash; 15%</td><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">Reliable counter-strafes on linear switches</td></tr><tr><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">Developing Timing</td><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">46 &ndash; 75 ms</td><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">15% &ndash; 30%</td><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">Noticeable deceleration delay before shots</td></tr><tr><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">Heavy Overlap / Sluggish</td><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">&gt; 75 ms</td><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">&gt; 30%</td><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">Frequent movement inaccuracy during duels</td></tr></tbody></table></div>
+            <h2 style="font-family:var(--font-heading);font-size:1.25rem;margin:1.5rem 0 0.75rem;">Troubleshooting Key Chatter &amp; Over-Sensitive Actuation</h2>
+            <p style="color:var(--on-surface-variant);font-size:0.9rem;line-height:1.7;">
+                If the <strong>Key Chatter</strong> counter increments during normal strafing, your switch registered two presses within 15 milliseconds from a single finger motion. On adjustable Hall-effect keyboards, increasing the Rapid Trigger reset distance slightly (from 0.1mm to 0.25mm or 0.3mm) prevents finger micro-tremors from triggering accidental extra inputs. On traditional soldered mechanical keyboards, key chatter usually points to dust inside the switch housing or an aging contact leaf. You can verify other keys on your board using our <a href="../keyboard-ghosting-test/" style="color:var(--primary);">Keyboard Matrix &amp; NKRO Test</a> or read the full <a href="../guides/hall-effect-rapid-trigger-socd/" style="color:var(--primary);">Rapid Trigger &amp; SOCD Guide</a>.
+            </p>
         </section>
     </main>
 

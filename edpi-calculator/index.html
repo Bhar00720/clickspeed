@@ -294,6 +294,11 @@
                         </a>
                     </div>
                 </div>
+
+                <a href="../guides/" class="stitch-navlink ">
+                    <span class="material-symbols-outlined">menu_book</span>
+                    <span>GUIDES</span>
+                </a>
             </nav>
         </div>
 
@@ -421,6 +426,18 @@
                     <p style="color:var(--on-surface-variant); font-size:0.85rem; line-height:1.6; margin-bottom:0;">Tactical FPS pros typically run 35&ndash;65 cm/360 (200&ndash;360 Valorant eDPI / 600&ndash;1000 CS2 eDPI), while fast-paced tracking games like Apex or Overwatch often sit around 25&ndash;42 cm/360.</p>
                 </article>
             </div>
+        </section>
+    
+        <section class="info-section" style="margin:2rem 0 3rem;">
+            <h2 style="font-family:var(--font-heading);font-size:1.35rem;margin-bottom:0.75rem;">How Cross-Game Sensitivity &amp; cm/360 Conversion Works</h2>
+            <p style="color:var(--on-surface-variant);font-size:0.9rem;line-height:1.7;">
+                Every 3D game engine translates raw mouse counts into camera rotation degrees using a hidden <strong>yaw value</strong>. Source/Quake-derived engines like CS2 and Apex Legends use a 0.022&deg; yaw per count, Valorant uses 0.07&deg;, and Overwatch 2 / Call of Duty use 0.0066&deg;. Because those multipliers differ by more than 10&times;, typing the same sensitivity number into two different games produces wildly different turn speeds. Converting through <strong>cm/360&deg;</strong> solves this mathematically so a 180-degree flick feels identical across every game you install.
+            </p>
+            <div style="overflow-x:auto;margin:1.25rem 0 2rem;"><table style="width:100%;border-collapse:collapse;font-family:var(--font-mono);"><thead><tr><th style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);text-align:left;color:var(--text-muted);font-size:0.75rem;text-transform:uppercase;">Shooter Title</th><th style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);text-align:left;color:var(--text-muted);font-size:0.75rem;text-transform:uppercase;">Typical Pro eDPI Range</th><th style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);text-align:left;color:var(--text-muted);font-size:0.75rem;text-transform:uppercase;">Typical cm / 360&deg;</th><th style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);text-align:left;color:var(--text-muted);font-size:0.75rem;text-transform:uppercase;">Aim Style</th></tr></thead><tbody><tr><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">Valorant</td><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">200 &ndash; 360 eDPI</td><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">36 &ndash; 65 cm</td><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">Low-sens arm aim &amp; crosshair placement</td></tr><tr><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">Counter-Strike 2</td><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">600 &ndash; 1,000 eDPI</td><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">40 &ndash; 68 cm</td><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">Controlled flicks &amp; spray transfers</td></tr><tr><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">Apex Legends</td><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">900 &ndash; 1,500 eDPI</td><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">27 &ndash; 45 cm</td><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">Balanced tracking &amp; close-range movement</td></tr><tr><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">Marvel Rivals / OW2</td><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">2,800 &ndash; 4,800 eDPI</td><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">28 &ndash; 48 cm</td><td style="padding:10px 12px;border-bottom:1px solid var(--surface-variant);font-size:0.86rem;">Fast vertical tracking &amp; 180&deg; turns</td></tr></tbody></table></div>
+            <h2 style="font-family:var(--font-heading);font-size:1.25rem;margin:1.5rem 0 0.75rem;">Choosing Between 800 DPI and 1600 DPI</h2>
+            <p style="color:var(--on-surface-variant);font-size:0.9rem;line-height:1.7;">
+                If you double your mouse DPI from 800 to 1600 and halve your in-game sensitivity, your <strong>eDPI and cm/360&deg; remain identical</strong>. However, 1600 DPI sends sensor updates twice as often during tiny micro-movements, reducing pixel skipping and slightly lowering motion-to-photon latency on 1000Hz+ mice. Be sure to disable OS pointer acceleration ("Enhance pointer precision" in Windows) and verify your actual polling stability on our <a href="../mouse-polling-rate-test/" style="color:var(--primary);">Mouse Polling Rate Test</a> or read the full <a href="../guides/edpi-cm360-sensitivity-guide/" style="color:var(--primary);">eDPI &amp; cm/360 Guide</a>.
+            </p>
         </section>
     </main>
 
